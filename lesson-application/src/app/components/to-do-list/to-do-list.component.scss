@@ -1,3 +1,9 @@
+.parent{
+   transform: scale(2.2);
+    transform-origin: top left;
+}
+
+
 ul {
    list-style: none;
    padding-left: 0;
@@ -9,8 +15,9 @@ ul {
 
 li{
     display: flex;
+    color: #000000;
     align-items: center; 
-    gap: 15px;
+    gap: 125px;
 }
 
 
@@ -19,11 +26,11 @@ li{
   color: #ffffff;
   border: none;              
   transform: scale(1.4);  
-  border-radius: 4px;        
+  border-radius: 2px;        
   cursor: pointer;           
 }
 
-.todo_button{
+.todo_form{
   transform: scale(1.4);
   transform-origin: top left;
 }
@@ -34,6 +41,10 @@ li{
   gap: 90px;            
 }
 
-.Delete_button{
+.delete_button{
+    background-color: transparent;
+    border: 2px solid #3d3c3c;
+    border-radius: 2px; 
     transform: scale(1.2);
+    cursor: pointer; 
 }
