@@ -1,50 +1,74 @@
-.parent{
-   transform: scale(2.2);
-    transform-origin: top left;
+/* Стили для всего тела страницы */
+body {
+    display: flex;     
+    justify-content: center;
+    min-height: 100vh ;
+    align-items: flex-start;
+    padding-top: 40px;
 }
 
+/* Стили для белой карточки приложения */
+.todo-container{
+   width: 350px;
+   background-color: #ffffff;
+   padding: 30px;
+   border-radius: 8px;
+   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
 
+/* Стили для списка задач */
 ul {
    list-style: none;
    padding-left: 0;
    display: flex;
    flex-direction: column;
-   gap: 20px;
-   background-color: #d4c4d4
+   gap: 10px;
 }
 
+/* Стили для каждой отдельной задачи (строки) */
 li{
     display: flex;
     color: #000000;
     align-items: center; 
-    gap: 125px;
+    background-color: #d4c4d4;
+    padding: 10px;
 }
 
-
-.flat-btn{ 
-  background-color: #a46dd8;
-  color: #ffffff;
-  border: none;              
-  transform: scale(1.4);  
-  border-radius: 2px;        
-  cursor: pointer;           
-}
-
-.todo_form{
-  transform: scale(1.4);
-  transform-origin: top left;
-}
-
-.row {
-  display: flex;
-  align-items: center; 
-  gap: 90px;            
-}
-
+/* Стили для кнопак "Delete" */
 .delete_button{
     background-color: transparent;
     border: 2px solid #3d3c3c;
     border-radius: 2px; 
-    transform: scale(1.2);
+    padding: 10px 20px;
     cursor: pointer; 
+    margin-left: auto;
+}
+
+/* Стили для формы */
+form {
+    display: flex;       
+    align-items: center; 
+    gap: 15px;           
+}
+
+/* Стили для поля ввода */
+.Add_form{
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 2px;
+    font-family: inherit;
+}
+
+/* Стили для кнопки "Add task" */
+.Add_button{ 
+  background-color: #a46dd8;
+  color: #ffffff;
+  border: none;              
+  font-size: 22px;
+  padding: 8px 14px;
+  border-radius: 2px;        
+  cursor: pointer;     
 }

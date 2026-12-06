@@ -1,18 +1,17 @@
-<!DOCTYPE html>
-<html class="parent" lang="en">
 
+<body>
+ <div class="todo-container">
     <h1>Todo List</h1>
 
-    <ul>
-        <li> Buy a new gaming laptop <button class="delete_button">Delete</button></li>
-        <li> Complete previous task <button class="delete_button">Delete</button> </li>
-        <li> Create some Angular app <button class="delete_button">Delete</button> </li>
+    <ul >
+        <li> Buy a new gaming laptop <button type="button" class="delete_button">Delete</button></li>
+        <li> Complete previous task <button type="button" class="delete_button">Delete</button> </li>
+        <li> Create some Angular app <button type="button" class="delete_button">Delete</button> </li>
     </ul>
 
-<div class="row">
-  <form action="/submit" method="post">
-     <input class="todo_form" name="todo" placeholder="Add you new todo">
+  <form action="submit" method="post">
+      <input class="Add_form" name="Add_todo" placeholder="Add your new todo">
+      <button type="submit" class="Add_button">Add task</button>
   </form>
-  <button class="flat-btn">Add task</button>
 </div>
-</html>
+</body>
