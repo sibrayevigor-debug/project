@@ -34,15 +34,16 @@ li{
     padding: 10px;
 }
 
-/* Стили для кнопак "Delete" */
-.delete_button{
-    background-color: transparent;
-    border: 2px solid #3d3c3c;
-    border-radius: 2px; 
-    padding: 10px 20px;
-    cursor: pointer; 
-    margin-left: auto;
+/* Стили для кнопок */
+.button{
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer; 
+  border-radius: 2px; 
 }
+
+
 
 /* Стили для формы */
 form {
@@ -60,15 +61,19 @@ form {
     border: 1px solid #bbb;
     border-radius: 2px;
     font-family: inherit;
+    --mdc-outlined-text-field-input-text-color: #000000;
 }
 
 /* Стили для кнопки "Add task" */
-.Add_button{ 
-  background-color: #a46dd8;
-  color: #ffffff;
-  border: none;              
+.button--add{ 
+  background-color: #00f566;            
   font-size: 22px;
-  padding: 8px 14px;
-  border-radius: 2px;        
-  cursor: pointer;     
+  border-radius: 2px;            
+}
+
+.button--add:disabled {
+  background-color: #b4b3b3;
+  opacity: 0.5;
+  color: #747070;
+  cursor: default
 }
