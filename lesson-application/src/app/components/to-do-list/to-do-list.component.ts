@@ -1,6 +1,6 @@
 import { Component} from '@angular/core';
 import { FormsModule } from '@angular/forms'; 
-import { NgFor } from '@angular/common';
+import { NgFor} from '@angular/common';
 import { ToDoListItemComponentComponent } from '../to-do-list-item-component/to-do-list-item-component.component'
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,11 +10,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 export interface Text {
   id: number;
   text: string;
+  isLoading: boolean ; 
 }
 export let TEXT: Text[]  =[
-    {id: 0, text:'Buy a new gaming laptop'},
-    {id: 1, text:'Complete previous task'},
-    {id: 2, text:'Create some Angular app'}
+    {id: 0, text:'Buy a new gaming laptop', isLoading:true},
+    {id: 1, text:'Complete previous task',isLoading:true},
+    {id: 2, text:'Create some Angular app',isLoading:true}
 ]
 
 @Component({
@@ -36,6 +37,7 @@ export class ToDoListComponent {
   
   texts = TEXT;
   newItem ='';
+  
 
   onDelete(id: number): Text[] {
     this.texts = this.texts.filter(item => item.id !== id);
@@ -48,6 +50,7 @@ export class ToDoListComponent {
     const newItem: Text =
     {id: newId+1 ,
      text: text,
+     isLoading:true
     }
     return this.texts = [...this.texts, newItem];
   }

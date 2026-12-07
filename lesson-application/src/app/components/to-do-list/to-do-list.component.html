@@ -1,24 +1,34 @@
 
 <body>
- <div class="todo-container">
-    <h1>Todo List</h1>
-   <ul>
-    <app-to-do-list-item-component 
-    *ngFor ="let text of texts"
-    [item]="text"
-    (delete)="onDelete($event)">
-    </app-to-do-list-item-component>
-   </ul>
-  <form action="submit" method="post">
-    <mat-form-field appearance="outline" class="Add_form">
-    <mat-label>Add your new todo</mat-label>
-    <input 
-      matInput 
-      name="Add_todo" 
-      [(ngModel)]="newItem">
-  </mat-form-field>
+<div class="todo-container">
+  <h1>Todo List</h1>
 
-      <button  (click)="onAdd(newItem)" class="button button--add" [disabled]="!newItem">Add task</button>
+  
+
+  
+    <ul>
+      <app-to-do-list-item-component 
+        *ngFor="let text of texts"
+        [item]="text"
+        (delete)="onDelete($event)">
+      </app-to-do-list-item-component>
+    </ul>
+ 
+
+
+  <form (ngSubmit)="onAdd(newItem)">
+    <mat-form-field appearance="outline" class="Add_form">
+      <mat-label>Add your new todo</mat-label>
+      <input 
+        matInput 
+        name="Add_todo" 
+        [(ngModel)]="newItem">
+    </mat-form-field>
+
+    <button type="submit" class="button button--add" [disabled]="!newItem">
+      Add task
+    </button>
   </form>
 </div>
+
 </body>

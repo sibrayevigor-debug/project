@@ -1,3 +1,11 @@
-<li >
-        {{item.text}}  <button  (click)="onRemove()" class="button button--delete">Delete</button>
+<!-- Показываем спиннер, если идет загрузка -->
+  <div *ngIf="isLoading; else listBlock" class="spinner-container">
+    <div class="spinner"></div>
+  </div>
+
+<!-- Иначе выводим список задач -->
+  <ng-template #listBlock>
+<li>
+  {{ item.text }}<button (click)="onRemove()" class="button button--delete">Delete</button>
 </li>
+  </ng-template>
