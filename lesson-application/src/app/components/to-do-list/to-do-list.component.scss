@@ -24,18 +24,6 @@ ul {
    flex-direction: column;
    gap: 10px;
 }
-
-/* Стили для кнопок */
-.button{
-  color: #ffffff;
-  border: none;
-  padding: 10px 20px;
-  cursor: pointer; 
-  border-radius: 2px; 
-}
-
-
-
 /* Стили для формы */
 form {
     display: flex;       
@@ -49,23 +37,12 @@ form {
     min-width: 0;
     font-size: 16px;
     padding: 8px 10px;
-    border: 1px solid #bbb;
+    border: 1px solid #bbbbbb;
     border-radius: 2px;
     font-family: inherit;
     --mdc-outlined-text-field-input-text-color: #000000;
 }
 
-/* Стили для кнопки "Add task" */
-.button--add{ 
-  background-color: #00f566;            
-  font-size: 22px;
-  border-radius: 2px;            
-}
 
-.button--add:disabled {
-  background-color: #b4b3b3;
-  opacity: 0.5;
-  color: #747070;
-  cursor: default
-}
+
 

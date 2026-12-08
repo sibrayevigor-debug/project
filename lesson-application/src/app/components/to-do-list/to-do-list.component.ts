@@ -2,6 +2,7 @@ import { Component, OnInit} from '@angular/core';
 import { FormsModule } from '@angular/forms'; 
 import { NgFor} from '@angular/common';
 import { ToDoListItemComponentComponent } from '../to-do-list-item-component/to-do-list-item-component.component'
+import { ButtonComponent } from '../button-component/button-component.component';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
@@ -25,7 +26,8 @@ export let TEXT: Text[]  =[
     NgFor,
     ToDoListItemComponentComponent,
     MatInputModule,
-    MatFormFieldModule
+    MatFormFieldModule,
+    ButtonComponent
   ],
   templateUrl: './to-do-list.component.html',
   styleUrls: ['./to-do-list.component.scss']
@@ -35,8 +37,7 @@ export class ToDoListComponent implements OnInit{
   
   texts = TEXT;
   newItem ='';
-  milliseconds=0;
-  private timerId?: ReturnType<typeof setInterval>;
+  Add_title =" Add task"
 
   onDelete(id: number): Text[] {
     this.texts = this.texts.filter(item => item.id !== id);
@@ -59,13 +60,10 @@ ngOnInit(): void {
     });}, 500);
  
   }
-  ngOnDestroy(): void {
-    if (this.timerId) {
-      clearInterval(this.timerId);
-    }
+
 }
  
-}
+
 
 
     

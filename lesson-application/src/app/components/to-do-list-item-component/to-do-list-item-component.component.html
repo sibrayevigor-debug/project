@@ -6,6 +6,6 @@
 <!-- Иначе выводим список задач -->
   <ng-template #listBlock>
 <li>
-  {{ item.text}}<button (click)="onRemove()" class="button button--delete">Delete</button>
+  {{ item.text}}<app-button-component [title]="Deleted_title" (click)="onRemove()" class="button--delete">Delete</app-button-component>
 </li>
   </ng-template>

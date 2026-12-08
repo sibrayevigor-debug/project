@@ -20,9 +20,7 @@
         [(ngModel)]="newItem">
     </mat-form-field>
 
-    <button type="submit" class="button button--add" [disabled]="!newItem">
-      Add task
-    </button>
+    <app-button-component [title]="Add_title" class= "button--add" [Disable_active]="!newItem"></app-button-component>
   </form>
 </div>
 
