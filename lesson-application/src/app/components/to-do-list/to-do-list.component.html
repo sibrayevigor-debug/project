@@ -3,9 +3,6 @@
 <div class="todo-container">
   <h1>Todo List</h1>
 
-  
-
-  
     <ul>
       <app-to-do-list-item-component 
         *ngFor="let text of texts"
@@ -13,8 +10,6 @@
         (delete)="onDelete($event)">
       </app-to-do-list-item-component>
     </ul>
- 
-
 
   <form (ngSubmit)="onAdd(newItem)">
     <mat-form-field appearance="outline" class="Add_form">

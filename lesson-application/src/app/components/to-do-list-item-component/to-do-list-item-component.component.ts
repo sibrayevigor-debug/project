@@ -14,10 +14,13 @@ import { Text } from '../to-do-list/to-do-list.component';
 export class ToDoListItemComponentComponent {
   @Input({ required: true }) item!: Text;
   @Output() delete = new EventEmitter<number>();
-  isLoading = false;
+  
 
   onRemove(): void {
     this.delete.emit(this.item.id);
   }
+  get isLoading(): boolean {
+  return this.item.isLoading;
+}
   
 }
