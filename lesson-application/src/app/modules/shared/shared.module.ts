@@ -5,9 +5,10 @@ import { ButtonComponent } from '../../components/button-component/button-compon
 
 
 @NgModule({
-  declarations: [ ButtonComponent],
+  declarations: [],
   imports: [
-    CommonModule
+    CommonModule,
+    ButtonComponent
   ],
   exports: [
     ButtonComponent 

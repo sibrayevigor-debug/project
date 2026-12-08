@@ -9,7 +9,7 @@ body {
 
 /* Стили для белой карточки приложения */
 .todo-container{
-   width: 350px;
+   width: 550px;
    background-color: #ffffff;
    padding: 30px;
    border-radius: 8px;
@@ -26,9 +26,10 @@ ul {
 }
 /* Стили для формы */
 form {
-    display: flex;       
-    align-items: center; 
-    gap: 15px;           
+   display: flex;
+  flex-direction: column;
+  gap: 8px; 
+  max-width: 550px; /* Опционально: ограничение ширины */         
 }
 
 /* Стили для поля ввода */
@@ -42,6 +43,8 @@ form {
     font-family: inherit;
     --mdc-outlined-text-field-input-text-color: #000000;
 }
+
+
 
 
 

@@ -19,11 +19,19 @@ export class ToDoListItemComponentComponent {
   @Output() delete = new EventEmitter<number>();
   Deleted_title ="Delete"
 
-  onRemove(): void {
+  Add_selectedItemId(id: number): void {
+    this.item.selectedItemId = id;
+  }
+
+  onRemove(event: Event): void {
+    event.stopPropagation();
     this.delete.emit(this.item.id);
   }
   get isLoading(): boolean {
   return this.item.isLoading;
+  }
+  get selectedItemI_show(): boolean {
+  return this.item.selectedItemId != null;
 }
   
 }

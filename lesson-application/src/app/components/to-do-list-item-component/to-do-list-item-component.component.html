@@ -1,11 +1,27 @@
 <!-- Показываем спиннер, если идет загрузка -->
-  <div *ngIf="isLoading; else listBlock" class="spinner-container">
-    <div class="spinner"></div>
-  </div>
+<div *ngIf="isLoading; else listBlock" class="spinner-container">
+  <div class="spinner"></div>
+</div>
 
-<!-- Иначе выводим список задач -->
-  <ng-template #listBlock>
-<li>
-  {{ item.text}}<app-button-component [title]="Deleted_title" (click)="onRemove()" class="button--delete">Delete</app-button-component>
-</li>
-  </ng-template>
+<!-- Иначе выводим элемент списка -->
+<ng-template #listBlock>
+  <li 
+    (click)="Add_selectedItemId(item.id)" 
+    [class.selected]="selectedItemI_show">
+    
+ 
+    <app-button-component 
+      [title]="Deleted_title" 
+      (click)="onRemove($event)" 
+      class="button--delete">
+    </app-button-component>
+
+
+    <span>{{ item.text }}</span>
+
+    <span *ngIf="selectedItemI_show" class="description">
+      — {{ item.description }}
+    </span>
+    
+  </li>
+</ng-template>

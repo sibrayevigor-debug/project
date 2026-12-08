@@ -11,7 +11,9 @@
       </app-to-do-list-item-component>
     </ul>
 
-  <form (ngSubmit)="onAdd(newItem)">
+
+ <!-- Первое поле: Input -->
+  <form form class="vertical-form"  (ngSubmit)="onAdd(newItem, newDescription)">
     <mat-form-field appearance="outline" class="Add_form">
       <mat-label>Add your new todo</mat-label>
       <input 
@@ -20,6 +22,19 @@
         [(ngModel)]="newItem">
     </mat-form-field>
 
+    <!-- Второе поле: TextArea в отдельном mat-form-field -->
+    <mat-form-field appearance="outline" class="Add_form">
+      <mat-label>Description</mat-label>
+      <textarea 
+        matInput 
+        name="Add_description"
+        placeholder="Многострочный текст"
+        rows="3"
+        [(ngModel)]="newDescription">
+      </textarea>
+    </mat-form-field>
+
+    
     <app-button-component [title]="Add_title" class= "button--add" [Disable_active]="!newItem"></app-button-component>
   </form>
 </div>
