@@ -40,8 +40,9 @@ export class ToDoListComponent implements OnInit{
   
   texts = TEXT;
   newItem ='';
-  Add_title =" Add task"
-  newDescription=' '
+  Add_title =" Add task";
+  newDescription=' ';
+  tooltip ='Add todo';
 
   onDelete(id: number): Text[] {
     this.texts = this.texts.filter(item => item.id !== id);

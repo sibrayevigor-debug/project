@@ -17,7 +17,8 @@ import { ButtonComponent } from '../button-component/button-component.component'
 export class ToDoListItemComponentComponent {
   @Input({ required: true }) item!: Text;
   @Output() delete = new EventEmitter<number>();
-  Deleted_title ="Delete"
+  Deleted_title ="Delete";
+  tooltip ="Delet todo";
 
   Add_selectedItemId(id: number): void {
     this.item.selectedItemId = id;

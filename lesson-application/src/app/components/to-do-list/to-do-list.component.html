@@ -35,7 +35,11 @@
     </mat-form-field>
 
     
-    <app-button-component [title]="Add_title" class= "button--add" [Disable_active]="!newItem"></app-button-component>
+    <app-button-component 
+    class= "button--add"
+    [title]="Add_title" 
+    [Some_expnation] ="tooltip"  
+    [Disable_active]="!newItem"></app-button-component>
   </form>
 </div>
 
