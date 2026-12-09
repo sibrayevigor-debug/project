@@ -19,6 +19,7 @@ import { ButtonComponent } from '../button-component/button-component.component'
 export class ToDoListItemComponentComponent {
   @Input({ required: true }) item!: Text;
   @Output() delete = new EventEmitter<number>();
+  @Output() edit = new EventEmitter<{ editItem: string; id: number }>();
 
   Edit_mode = false;
   editItem ='';
@@ -49,7 +50,7 @@ export class ToDoListItemComponentComponent {
     this.delete.emit(this.item.id);
   }
   onEdit(): void {
-    this.item.text = this.editItem;
+    this.edit.emit({editItem: this.editItem,id: this.item.id });
   }
 
   get isLoading(): boolean {

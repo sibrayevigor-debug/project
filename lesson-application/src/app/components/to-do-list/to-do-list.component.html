@@ -7,7 +7,8 @@
       <app-to-do-list-item-component 
         *ngFor="let text of texts"
         [item]="text"
-        (delete)="onDelete($event)">
+        (delete)="onDelete($event)"
+        (edit)="onEdit($event)">
       </app-to-do-list-item-component>
     </ul>
 

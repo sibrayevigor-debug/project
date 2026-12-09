@@ -40,7 +40,8 @@ export class ToDoListComponent implements OnInit{
     TEXT.splice(index, 1); 
      this.toastService.showToast(`Task «${deletedTitle}» deleted`);
   }
-}
+  }
+
   onAdd(text: string, description: string): void {
     const newId: number = Math.max(0, ...this.texts.map(item => item.id)) + 1;
     TEXT.push({id: newId+1 ,
@@ -51,6 +52,15 @@ export class ToDoListComponent implements OnInit{
     });
     this.toastService.showToast(`Task «${text}» add`);
   }
+
+ onEdit(data: { editItem: string; id: number }): void {
+  const item = TEXT.find(item => item.id === data.id);
+  const EditTitle = TEXT[data.id].text;
+  if (item) {
+    item.text = data.editItem; 
+  }
+  this.toastService.showToast(`Task «${EditTitle}» change to «${data.editItem}»`);
+}
 
 ngOnInit(): void {
   
