@@ -1,13 +1,15 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { FormsModule } from '@angular/forms'; 
 import { NgIf} from '@angular/common';
-import { Text } from '../to-do-list/to-do-list.component';
+import { Text } from '../../services/todo-service/todo-service.service'
 import { ButtonComponent } from '../button-component/button-component.component';
 
 
 @Component({
   selector: 'app-to-do-list-item-component',
    standalone: true,
-   imports:[NgIf,
+   imports:[FormsModule,
+    NgIf,
     ButtonComponent
    ],
   templateUrl: './to-do-list-item-component.component.html',
@@ -17,22 +19,43 @@ import { ButtonComponent } from '../button-component/button-component.component'
 export class ToDoListItemComponentComponent {
   @Input({ required: true }) item!: Text;
   @Output() delete = new EventEmitter<number>();
-  Deleted_title ="Delete";
-  tooltip ="Delet todo";
 
-  Add_selectedItemId(id: number): void {
-    this.item.selectedItemId = id;
+  Edit_mode = false;
+  editItem ='';
+
+
+  Deleted_title ="Delete";
+  Deleted_tooltip ="Delet todo";
+
+  Edit_title ="Save";
+  Edit_tooltip ="Save todo";
+
+  Add_selectedItemId(id: number, event: MouseEvent): void {
+  this.item.selectedItemId = id;
+
+  const target = event.target as HTMLElement;
+  if (target.tagName !== 'INPUT') {
+    this.Edit_mode = false;
+  }
+}
+
+  startEdit(event: Event): void {
+    event.stopPropagation(); // Блокируем срабатывание клика на <li>
+    this.Edit_mode = true;
   }
 
   onRemove(event: Event): void {
     event.stopPropagation();
     this.delete.emit(this.item.id);
   }
+  onEdit(): void {
+    this.item.text = this.editItem;
+  }
+
   get isLoading(): boolean {
   return this.item.isLoading;
   }
   get selectedItemI_show(): boolean {
   return this.item.selectedItemId != null;
 }
-  
 }

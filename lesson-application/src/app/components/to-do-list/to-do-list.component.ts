@@ -5,22 +5,8 @@ import { ToDoListItemComponentComponent } from '../to-do-list-item-component/to-
 import { ButtonComponent } from '../button-component/button-component.component';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-
-
-
-export interface Text {
-  id: number;
-  text: string;
-  isLoading: boolean;
-  description:string;
-  selectedItemId:number | null;
-   
-}
-export let TEXT: Text[]  =[
-    {id: 0, text:'Buy a new gaming laptop', isLoading:true, description:"", selectedItemId:null},
-    {id: 1, text:'Complete previous task',isLoading:true,description:"", selectedItemId:null},
-    {id: 2, text:'Create some Angular app',isLoading:true,description:"", selectedItemId:null}
-]
+import {TEXT} from '../../services/todo-service/todo-service.service'
+import {ToastService} from '../../services/toast-service/toast-service.service'
 
 @Component({
   selector: 'app-to-do-list',
@@ -30,7 +16,7 @@ export let TEXT: Text[]  =[
     ToDoListItemComponentComponent,
     MatInputModule,
     MatFormFieldModule,
-    ButtonComponent
+    ButtonComponent,
   ],
   templateUrl: './to-do-list.component.html',
   styleUrls: ['./to-do-list.component.scss']
@@ -39,26 +25,33 @@ export let TEXT: Text[]  =[
 export class ToDoListComponent implements OnInit{
   
   texts = TEXT;
+
   newItem ='';
   Add_title =" Add task";
   newDescription=' ';
   tooltip ='Add todo';
 
-  onDelete(id: number): Text[] {
-    this.texts = this.texts.filter(item => item.id !== id);
-    return this.texts;
+  constructor(private toastService: ToastService) {}
+
+  onDelete(id: number): void {
+    const index = TEXT.findIndex(item => item.id === id);
+  if (index !== -1) {
+    const deletedTitle = TEXT[index].text;
+    TEXT.splice(index, 1); 
+     this.toastService.showToast(`Task «${deletedTitle}» deleted`);
+  }
 }
-  onAdd(text: string, description: string): Text[] {
+  onAdd(text: string, description: string): void {
     const newId: number = Math.max(0, ...this.texts.map(item => item.id)) + 1;
-    const newItem: Text =
-    {id: newId+1 ,
+    TEXT.push({id: newId+1 ,
      text: text,
      isLoading:true,
      description:description,
      selectedItemId:null
-    }
-    return this.texts = [...this.texts, newItem];
-}
+    });
+    this.toastService.showToast(`Task «${text}» add`);
+  }
+
 ngOnInit(): void {
   
    setInterval(() => {
@@ -67,7 +60,6 @@ ngOnInit(): void {
     });}, 500);
  
   }
-
 }
  
 

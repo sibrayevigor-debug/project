@@ -1,28 +1,45 @@
 <!-- Показываем спиннер, если идет загрузка -->
-<div *ngIf="isLoading; else listBlock" class="spinner-container">
+<ng-container *ngIf="isLoading; else listBlock" class="spinner-container">
   <div class="spinner"></div>
-</div>
+</ng-container>
 
 <!-- Иначе выводим элемент списка -->
 <ng-template #listBlock>
   <li 
-    (click)="Add_selectedItemId(item.id)" 
+    (click)="Add_selectedItemId(item.id, $event)" 
     [class.selected]="selectedItemI_show">
-    
  
     <app-button-component 
       [title]="Deleted_title"
-      [Some_expnation] ="tooltip"
+      [Some_expnation] ="Deleted_tooltip"
       (click)="onRemove($event)" 
       class="button--delete">
     </app-button-component>
 
 
-    <span>{{ item.text }}</span>
+     <ng-container *ngIf="Edit_mode; else viewMode">
+     <input [(ngModel)]="editItem" />
+      <app-button-component
+      [Disable_active]="!editItem" 
+      [title]="Edit_title" 
+      [Some_expnation] ="Edit_tooltip"
+      (click)="onEdit()"
+      class="button--saw" >  
+    </app-button-component>
+    </ng-container>
 
-    <span *ngIf="selectedItemI_show" class="description">
-      ——{{ item.description }}
-    </span>
+
+    <ng-template #viewMode>
+      <span (dblclick)="startEdit($event)">
+        {{ item.text }}
+      </span>
+    </ng-template>
+
+    <!-- Выводит  description при нажатии на элемент списка-->
+    <ng-container *ngIf="selectedItemI_show" class="description">
+      —— {{ item.description }}
+    </ng-container>
     
+
   </li>
 </ng-template>

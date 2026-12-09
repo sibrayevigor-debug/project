@@ -29,4 +29,7 @@ button:disabled {
   cursor: default
 }
 
+:host(.button--saw) button{
+   background-color: #00f566;
+}
 

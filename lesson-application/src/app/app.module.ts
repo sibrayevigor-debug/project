@@ -4,6 +4,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import { ToDoListComponent } from './components/to-do-list/to-do-list.component';
 import { SharedModule } from './modules/shared/shared.module';
+import { ToastsComponent } from './components/toasts-component/toasts-component.component'
 
 
 @NgModule({
@@ -13,7 +14,8 @@ import { SharedModule } from './modules/shared/shared.module';
   imports: [
     BrowserModule,
     ToDoListComponent,
-    SharedModule
+    SharedModule,
+    ToastsComponent
   ],
   providers: [],
   bootstrap: [AppComponent]
