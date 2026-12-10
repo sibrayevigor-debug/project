@@ -1,11 +1,12 @@
 import { Component, OnInit} from '@angular/core';
 import { FormsModule } from '@angular/forms'; 
 import { NgFor} from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
 import { ToDoListItemComponentComponent } from '../to-do-list-item-component/to-do-list-item-component.component'
 import { ButtonComponent } from '../../modules/shared/components/button-component/button-component.component';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import {TEXT,TaskStatus,TASK_STATUSES} from '../../services/todo-service/todo-service.service'
+import {TaskStatus,TASK_STATUSES, TodoServiceService, Text} from '../../services/todo-service/todo-service.service'
 import {ToastService} from '../../services/toast-service/toast-service.service'
 import {TodoCreateItemComponent , Item} from '../todo-create-item/todo-create-item.component'
 
@@ -14,6 +15,7 @@ import {TodoCreateItemComponent , Item} from '../todo-create-item/todo-create-it
   standalone: true,
   imports: [FormsModule,
     NgFor,
+    HttpClientModule,
     ToDoListItemComponentComponent,
     MatInputModule,
     MatFormFieldModule,
@@ -29,52 +31,122 @@ export class ToDoListComponent implements OnInit{
   
   filterStatus: TaskStatus | null = null;
   statuses = TASK_STATUSES;
-  texts = TEXT;
+  texts: Text[] = [];
 
-  constructor(private toastService: ToastService) {}
+  constructor(private toastService: ToastService , private todoService: TodoServiceService) {}
 
-  onDelete(id: number): void {
-    const index = TEXT.findIndex(item => item.id === id);
-    if (index !== -1) {
-      const deletedTitle = TEXT[index].name;
-      TEXT.splice(index, 1); 
-      this.toastService.showToast(`Task «${deletedTitle}» deleted`);
-     }
+    // Загрузка задач из Fake API (GET)
+  loadTodos(): void {
+    this.todoService.getItems().subscribe((items) => {
+      this.texts = items.map((item) => ({
+        ...item,
+        isLoading: true,
+        selectedItemId: null,
+      }));
+
+      setTimeout(() => {
+        this.texts.forEach((text) => {
+          text.isLoading = false;
+        });
+      }, 500);
+    });
   }
 
+// Удаление (DELETE)
+  onDelete(id: string | number): void {
+    const stringId = String(id);
+    const index = this.texts.findIndex(item => item.id === id);
+    if (index === -1) return
+
+      const deletedTitle = this.texts[index].name;
+      this.todoService.deleteItem(stringId).subscribe(() => {
+      this.texts.splice(index, 1); 
+      this.toastService.showToast(`Task «${deletedTitle}» deleted`);
+      });
+  }
+
+ // Добавление (POST)
   onAdd(newItem:Item ): void {
     const newId: number = Math.max(0, ...this.texts.map(item => item.id)) + 1;
-    TEXT.push({id: newId+1 ,
-     name: newItem.name,
-     isLoading:true,
-     description:newItem.description,
-     selectedItemId:null,
-     status:'InProgress'
-    });
-    this.toastService.showToast(`Task «${newItem.name}» add`);
+    const payload = {
+    id: String(newId), // В json-server v1+ id должен быть строкой
+    name: newItem.name,
+    isLoading: false,
+    description: newItem.description,
+    selectedItemId: null,
+    status: 'InProgress' as TaskStatus
+  };
+
+    this.todoService.addItem(payload).subscribe((createdItem)=>{
+    const addedItem = { ...createdItem, isLoading: true };
+    this.texts.push(addedItem);
+    this.toastService.showToast(`Task «${createdItem.name}» add`);
+    /*
+    setTimeout(() => {
+      addedItem.isLoading = false;
+    }, 500);
+    */
+  });
+
   }
 
-  onEdit(data: { editItem: string; id: number }): void {
-     const item = TEXT.find(item => item.id === data.id);
-     const EditTitle = TEXT[data.id].name;
-     if (item)  item.name = data.editItem; 
-    this.toastService.showToast(`Task «${EditTitle}» change to «${data.editItem}»`);
+  // Редактирование названия (PUT / PATCH)
+  onEdit(data: { editItem: string; id: string | number}): void {
+     const stringId = String(data.id);
+     const item = this.texts.find(item => String(item.id) === stringId);
+     if (!item) return
+      
+     const editTitle = item.name;
+     const updatedItem = {
+    ...item,
+    name: data.editItem,
+    isLoading: false, // оставляем поле, чтобы соответствовать типу Text
+    };
+
+    this.todoService.updateItem(updatedItem).subscribe(()=>{
+      item.name = data.editItem;
+      this.toastService.showToast(`Task «${editTitle}» change to «${data.editItem}»`);});
   }
 
-  onStatus(data: {statusItem: boolean; id: number}): void {
-     const item = TEXT.find(item => item.id === data.id);
-     if (item)  item.status = data.statusItem===true?'Completed':'InProgress'; 
-    this.toastService.showToast(`Status task «${item?.name}» change to «${item?.status}»`);
+ // Изменение статуса (PUT / PATCH)
+  onStatus(data: {statusItem: boolean; id: string | number}): void {
+    const stringId = String(data.id);
+     const item = this.texts.find(item => String(item.id) === stringId);
+     if (!item) return
+      
+     const newStatus: TaskStatus =
+     data.statusItem === true ? 'Completed' : 'InProgress';
+     const updatedItem = {
+    ...item,
+    status: newStatus,
+    isLoading: false, // оставляем поле, чтобы соответствовать типу Text
+    };
+
+    this.todoService.updateItem(updatedItem).subscribe(()=>{
+      item.status = newStatus;
+      this.toastService.showToast(`Task «${item.name}» change to «${item.status}»`);});
   }
 
   onStatusFilterChange(status: TaskStatus | null): void {
     this.filterStatus = status;
   }
+
+  
   ngOnInit(): void {
-   setInterval(() => {
-      this.texts.forEach((text) => {
-        text.isLoading = false;
-    });}, 500);
+ 
+  this.todoService.getItems().subscribe((items) => {
+    this.texts = items.map((item) => ({
+      ...item,
+      isLoading: true,
+    }));
+  });
+
+ 
+  setInterval(() => {
+    this.texts.forEach((text) => {
+      text.isLoading = false;
+    });
+  }, 500);
   }
 
   get filteredTexts() {

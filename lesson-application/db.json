@@ -1,0 +1,29 @@
+{
+  "task": [
+    {
+      "id": "0",
+      "name": "Buy a new gaming laptop",
+      "isLoading": true,
+      "description": "",
+      "selectedItemId": null,
+      "status": "InProgress"
+    },
+    {
+      "id": "1",
+      "name": "Complete previous task",
+      "isLoading": true,
+      "description": "",
+      "selectedItemId": null,
+      "status": "InProgress"
+    },
+    {
+      "id": "2",
+      "name": "Create some Angular app",
+      "isLoading": true,
+      "description": "",
+      "selectedItemId": null,
+      "status": "InProgress"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -5,7 +5,7 @@ import { AppComponent } from './app.component';
 import { ToDoListComponent } from './components/to-do-list/to-do-list.component';
 import { SharedModule } from './modules/shared/shared.module';
 import { ToastsComponent } from './components/toasts-component/toasts-component.component';
-import { TodoCreateItemComponent } from './components/todo-create-item/todo-create-item.component'
+import { HttpClientModule } from '@angular/common/http';
 
 
 @NgModule({
@@ -17,6 +17,7 @@ import { TodoCreateItemComponent } from './components/todo-create-item/todo-crea
     ToDoListComponent,
     SharedModule,
     ToastsComponent,
+    HttpClientModule,
   ],
   providers: [],
   bootstrap: [AppComponent]

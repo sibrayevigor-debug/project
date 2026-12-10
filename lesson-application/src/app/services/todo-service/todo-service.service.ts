@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 
 export const TASK_STATUSES = ['InProgress', 'Completed'] as const;
 export type TaskStatus = (typeof TASK_STATUSES)[number];
@@ -11,16 +12,35 @@ export interface Text {
   status: TaskStatus;
    
 }
-export let TEXT: Text[]  =[
-    {id: 0, name:'Buy a new gaming laptop', isLoading:true, description:"", selectedItemId:null, status:'InProgress'},
-    {id: 1, name:'Complete previous task',isLoading:true,description:"", selectedItemId:null, status:'InProgress'},
-    {id: 2, name:'Create some Angular app',isLoading:true,description:"", selectedItemId:null, status:'InProgress'}
-]
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class TodoServiceService {
+ private readonly apiUrl = 'http://localhost:3000/task';
+  constructor(private http: HttpClient) { }
 
-  constructor() { }
+  getItems() {
+    return this.http.get<Text[]>(this.apiUrl);
+  }
+
+  addItem(item: Omit<Text, 'id'>) {
+    return this.http.post<Text>(this.apiUrl, item);
+  }
+
+  // Изменить элемент целиком
+  updateItem(item: Text) {
+    return this.http.put<Text>(`${this.apiUrl}/${item.id}`, item);
+  }
+
+  // Изменить только статус
+  updateItemStatus(id: string, status: TaskStatus) {
+    return this.http.patch<Text>(`${this.apiUrl}/${id}`, { status });
+  }
+
+  // Удалить элемент
+  deleteItem(id: string) {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
 }

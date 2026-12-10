@@ -29,7 +29,6 @@ export class ToDoListItemComponentComponent {
   
 
   Deleted_tooltip ="Delet todo";
-
   Edit_tooltip ="Save todo";
 
   Add_selectedItemId(id: number, event: MouseEvent): void {
