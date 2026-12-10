@@ -2,7 +2,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { FormsModule } from '@angular/forms'; 
 import { NgIf} from '@angular/common';
 import { Text } from '../../services/todo-service/todo-service.service'
-import { ButtonComponent } from '../button-component/button-component.component';
+import { ButtonComponent } from '../../modules/shared/components/button-component/button-component.component';
 
 
 @Component({

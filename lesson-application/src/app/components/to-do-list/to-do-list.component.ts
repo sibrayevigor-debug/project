@@ -2,7 +2,7 @@ import { Component, OnInit} from '@angular/core';
 import { FormsModule } from '@angular/forms'; 
 import { NgFor} from '@angular/common';
 import { ToDoListItemComponentComponent } from '../to-do-list-item-component/to-do-list-item-component.component'
-import { ButtonComponent } from '../button-component/button-component.component';
+import { ButtonComponent } from '../../modules/shared/components/button-component/button-component.component';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import {TEXT} from '../../services/todo-service/todo-service.service'

@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ButtonComponent } from '../../components/button-component/button-component.component'
+import { ButtonComponent } from './components/button-component/button-component.component'
 import { TooltipComponent } from 'src/app/components/tooltip/tooltip.component';
-import { TooltipDirective } from 'src/app/directives/tooltip.directive';
+import { TooltipDirective } from 'src/app/modules/shared/directives/tooltip.directive';
 
 
 
