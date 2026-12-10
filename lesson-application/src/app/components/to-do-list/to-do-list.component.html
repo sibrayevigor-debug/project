@@ -2,15 +2,26 @@
 <body>
 <div class="todo-container">
   <h1>Todo List</h1>
+  
+<select [(ngModel)]="filterStatus">
+  <option [ngValue]="null">All</option>  
+  <option *ngFor="let status of statuses" [ngValue]="status">
+    {{ status }}
+  </option>
+</select>
+
+
 
     <ul>
       <app-to-do-list-item-component 
-        *ngFor="let text of texts"
+        *ngFor="let text of filteredTexts"
         [item]="text"
         (delete)="onDelete($event)"
-        (edit)="onEdit($event)">
+        (edit)="onEdit($event)"
+        (status)="onStatus($event)">
       </app-to-do-list-item-component>
     </ul>
+  
 
 
  <!-- Первое поле: Input -->
@@ -38,9 +49,10 @@
     
     <app-button-component 
     class= "button--add"
-    [title]="Add_title" 
     [Some_expnation] ="tooltip"  
-    [Disable_active]="!newItem"></app-button-component>
+    [Disable_active]="!newItem">
+     Add task
+    </app-button-component>
   </form>
 </div>
 
