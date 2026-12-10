@@ -1,0 +1,29 @@
+<form form class="vertical-form"  (ngSubmit)="onBroadcast(newName, newDescription)">
+    <mat-form-field appearance="outline" class="Add_form">
+      <mat-label>Add your new todo</mat-label>
+      <input 
+        matInput 
+        name="Add_todo"
+        [(ngModel)]="newName">
+    </mat-form-field>
+
+    <!-- Второе поле: TextArea в отдельном mat-form-field -->
+    <mat-form-field appearance="outline" class="Add_form">
+      <mat-label>Description</mat-label>
+      <textarea 
+      matInput 
+        name="Add_description"
+        placeholder="Многострочный текст"
+        rows="3"
+        [(ngModel)]="newDescription">
+      </textarea>
+    </mat-form-field>
+
+    
+    <app-button-component 
+    class= "button--add"
+    [Some_expnation] ="tooltip"  
+    [Disable_active]="!newName">
+     Add task
+    </app-button-component>
+  </form>
