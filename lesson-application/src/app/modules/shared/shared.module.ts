@@ -16,6 +16,7 @@ import { LoadingSpinnerComponent } from './components/loading-spinner/loading-sp
     ButtonComponent,
     TooltipComponent,
     TooltipDirective,
+    ButtonComponent,
   ],
   exports: [
     ButtonComponent,
