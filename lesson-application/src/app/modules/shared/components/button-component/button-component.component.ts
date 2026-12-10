@@ -1,11 +1,10 @@
 import { Component, Input } from '@angular/core';
-import { TooltipComponent } from 'src/app/modules/shared/components/tooltip/tooltip.component';
 import { TooltipDirective } from 'src/app/modules/shared/directives/tooltip.directive';
 
 @Component({
   selector: 'app-button-component',
   standalone: true,
-   imports:[TooltipComponent,TooltipDirective],
+   imports:[TooltipDirective],
   templateUrl: './button-component.component.html',
   styleUrls: ['./button-component.component.scss']
 })
