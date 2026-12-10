@@ -5,9 +5,6 @@ import { TooltipComponent } from './components/tooltip/tooltip.component';
 import { TooltipDirective } from './directives/tooltip.directive';
 import { LoadingSpinnerComponent } from './components/loading-spinner/loading-spinner.component';
 
-
-
-
 @NgModule({
   declarations: [
     LoadingSpinnerComponent,
@@ -17,7 +14,6 @@ import { LoadingSpinnerComponent } from './components/loading-spinner/loading-sp
   ],
   imports: [
     CommonModule,
-    
   ],
   exports: [
     ButtonComponent,

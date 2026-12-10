@@ -9,7 +9,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { AppComponent } from './app.component';
 import { SharedModule } from './modules/shared/shared.module';
 import { ToDoListComponent } from './components/to-do-list/to-do-list.component';
-import { ToDoListItemComponentComponent } from './components/to-do-list-item-component/to-do-list-item-component.component';
+import { ToDoListItemComponent } from './components/to-do-list-item-component/to-do-list-item-component.component';
 import { TodoCreateItemComponent } from './components/todo-create-item/todo-create-item.component';
 import { ToastsComponent } from './components/toasts-component/toasts-component.component';
 
@@ -17,7 +17,7 @@ import { ToastsComponent } from './components/toasts-component/toasts-component.
   declarations: [
     AppComponent,
     ToDoListComponent,
-    ToDoListItemComponentComponent,
+    ToDoListItemComponent,
     TodoCreateItemComponent,
     ToastsComponent
   ],

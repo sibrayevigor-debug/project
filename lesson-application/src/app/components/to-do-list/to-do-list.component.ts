@@ -26,12 +26,6 @@ export class ToDoListComponent implements OnInit{
         isLoading: true,
         selectedItemId: null,
       }));
-
-      setTimeout(() => {
-        this.texts.forEach((text) => {
-          text.isLoading = false;
-        });
-      }, 500);
     });
   }
 
@@ -64,11 +58,6 @@ export class ToDoListComponent implements OnInit{
     const addedItem = { ...createdItem, isLoading: true };
     this.texts.push(addedItem);
     this.toastService.showToast(`Task «${createdItem.name}» add`);
-    /*
-    setTimeout(() => {
-      addedItem.isLoading = false;
-    }, 500);
-    */
   });
 
   }

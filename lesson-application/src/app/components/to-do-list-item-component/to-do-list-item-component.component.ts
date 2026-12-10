@@ -7,7 +7,7 @@ import { Text } from '../../services/todo-service/todo-service.service';
   styleUrls: ['./to-do-list-item-component.component.scss']
 })
 
-export class ToDoListItemComponentComponent {
+export class ToDoListItemComponent {
   @Input({ required: true }) item!: Text;
   @Output() delete = new EventEmitter<number>();
   @Output() edit = new EventEmitter<{editItem: string; id: number}>();

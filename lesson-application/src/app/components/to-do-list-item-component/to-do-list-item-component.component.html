@@ -1,6 +1,6 @@
 <!-- Показываем спиннер, если идет загрузка -->
  
-<ng-container *ngIf="isLoading; else listBlock" class="spinner-container">
+<ng-container class="spinner-container" *ngIf="isLoading; else listBlock" class="spinner-container">
 <app-loading-spinner></app-loading-spinner>
 </ng-container>
 
