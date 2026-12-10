@@ -1,18 +1,8 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { FormsModule } from '@angular/forms'; 
-import { NgIf} from '@angular/common';
-import { Text } from '../../services/todo-service/todo-service.service'
-import {SharedModule} from '../../modules/shared/shared.module'
-import { ButtonComponent } from '../../modules/shared/components/button-component/button-component.component';
+import { Text } from '../../services/todo-service/todo-service.service';
 
 @Component({
   selector: 'app-to-do-list-item-component',
-   standalone: true,
-   imports:[FormsModule,
-    NgIf,
-    ButtonComponent,
-    SharedModule
-   ],
   templateUrl: './to-do-list-item-component.component.html',
   styleUrls: ['./to-do-list-item-component.component.scss']
 })

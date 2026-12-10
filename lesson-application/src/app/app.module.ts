@@ -1,28 +1,34 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations'; // нужен для Angular Material
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 import { AppComponent } from './app.component';
-import { ToDoListComponent } from './components/to-do-list/to-do-list.component';
 import { SharedModule } from './modules/shared/shared.module';
-import { ToastsComponent } from './components/toasts-component/toasts-component.component';
+import { ToDoListComponent } from './components/to-do-list/to-do-list.component';
 import { ToDoListItemComponentComponent } from './components/to-do-list-item-component/to-do-list-item-component.component';
 import { TodoCreateItemComponent } from './components/todo-create-item/todo-create-item.component';
-
-
+import { ToastsComponent } from './components/toasts-component/toasts-component.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-  ],
-  imports: [
-    BrowserModule,
-    SharedModule,
-    ToastsComponent,
-    SharedModule,
     ToDoListComponent,
     ToDoListItemComponentComponent,
     TodoCreateItemComponent,
-    ToastsComponent, 
+    ToastsComponent
+  ],
+  imports: [
+    BrowserModule,
+    BrowserAnimationsModule,
+    FormsModule,
+    HttpClientModule,
+    MatInputModule,
+    MatFormFieldModule,
+    SharedModule
   ],
   providers: [],
   bootstrap: [AppComponent]

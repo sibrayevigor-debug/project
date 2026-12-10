@@ -1,27 +1,10 @@
-import { Component, OnInit} from '@angular/core';
-import { FormsModule } from '@angular/forms'; 
-import { NgFor} from '@angular/common';
-import { HttpClientModule } from '@angular/common/http';
-import { ToDoListItemComponentComponent } from '../to-do-list-item-component/to-do-list-item-component.component'
-import { ButtonComponent } from '../../modules/shared/components/button-component/button-component.component';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import {TaskStatus,TASK_STATUSES, TodoServiceService, Text} from '../../services/todo-service/todo-service.service'
-import {ToastService} from '../../services/toast-service/toast-service.service'
-import {TodoCreateItemComponent , Item} from '../todo-create-item/todo-create-item.component'
+import { Component, OnInit } from '@angular/core';
+import { TaskStatus, TASK_STATUSES, TodoServiceService, Text } from '../../services/todo-service/todo-service.service';
+import { ToastService } from '../../services/toast-service/toast-service.service';
+import { Item } from '../todo-create-item/todo-create-item.component';
 
 @Component({
   selector: 'app-to-do-list',
-  standalone: true,
-  imports: [FormsModule,
-    NgFor,
-    HttpClientModule,
-    ToDoListItemComponentComponent,
-    MatInputModule,
-    MatFormFieldModule,
-    ButtonComponent,
-    TodoCreateItemComponent
-  ],
   templateUrl: './to-do-list.component.html',
   styleUrls: ['./to-do-list.component.scss']
 })
