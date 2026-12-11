@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit} from '@angular/core';
 import { Router } from '@angular/router'; 
 import { TaskStatus, TASK_STATUSES, TodoServiceService, Text } from '../../services/todo-service/todo-service.service';
 import { ToastService } from '../../services/toast-service/toast-service.service';
@@ -10,7 +10,7 @@ import { Item } from '../todo-create-item/todo-create-item.component';
   styleUrls: ['./to-do-list.component.scss']
 })
 
-export class ToDoListComponent implements OnInit{
+export class ToDoListComponent implements OnInit {
   
   
   filterStatus: TaskStatus | null = null;
@@ -22,7 +22,7 @@ export class ToDoListComponent implements OnInit{
     private todoService: TodoServiceService,
     private router: Router) {}
 
-   Add_selectedItemId(id: number): void {
+  Add_selectedItemId(id: number): void {
   this.router.navigate(['/tasks', id]);
   }
 
@@ -108,7 +108,6 @@ export class ToDoListComponent implements OnInit{
 
   
   ngOnInit(): void {
- 
   this.todoService.getItems().subscribe((items) => {
     this.texts = items.map((item) => ({
       ...item
@@ -121,6 +120,7 @@ export class ToDoListComponent implements OnInit{
     });
   }, 500);
   }
+
 
   get filteredTexts() {
     if (this.filterStatus === null) {

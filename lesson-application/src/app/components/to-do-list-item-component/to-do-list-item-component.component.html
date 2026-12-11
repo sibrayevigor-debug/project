@@ -1,43 +1,46 @@
 <!-- Показываем спиннер, если идет загрузка -->
  
-<ng-container class="spinner-container" *ngIf="isLoading; else listBlock" class="spinner-container">
-<app-loading-spinner></app-loading-spinner>
+<ng-container *ngIf="isLoading; else listBlock">
+  <div class="spinner-container">
+    <app-loading-spinner></app-loading-spinner>
+  </div>
 </ng-container>
 
 <!-- Иначе выводим элемент списка -->
-<ng-template class="horizontal-list" #listBlock>
-  <ul class="horizontal-list">
-   <li>
-    {{ item.status }}
-     <input type="checkbox" [(ngModel)]="statusItem" (ngModelChange)="onStatus()">
-  </li> 
-  <li >
-     <ng-container *ngIf="Edit_mode; else viewMode">
-     <input [(ngModel)]="editItem"  />
-      <app-button-component
-      [Disable_active]="!editItem" 
-      [Some_expnation] ="Edit_tooltip"
-      (click)="onEdit()"
-      class="button--saw" >
-      Save 
-    </app-button-component>
-    </ng-container>
+<ng-template #listBlock>
+  <ul class="horizontal-list" 
+      [routerLink]="['/tasks', item.id]" 
+      routerLinkActive="selected">
+    <li>
+      {{ item.status }}
+      <input type="checkbox" 
+             [(ngModel)]="statusItem" 
+             (ngModelChange)="onStatus()"
+             (click)="$event.stopPropagation()">
+    </li> 
+    <li>
+      <ng-container *ngIf="Edit_mode; else viewMode">
+        <input [(ngModel)]="editItem" (click)="$event.stopPropagation()" />
+        <app-button-component
+          [Disable_active]="!editItem" 
+          [Some_expnation]="Edit_tooltip"
+          (click)="onEdit(); $event.stopPropagation()"
+          class="button--saw">
+          Save 
+        </app-button-component>
+      </ng-container>
 
-    <ng-template #viewMode>
-      <span (dblclick)="startEdit($event)">
-        {{ item.name }}
-      </span>
-      <app-button-component 
-      [Some_expnation] ="Deleted_tooltip"
-      (click)="onRemove($event)" 
-      class="button--delete">
-      Delete
-      </app-button-component>
-    </ng-template>
-     </li>
-  
-    <!-- Выводит  description при нажатии на элемент списка-->
-
- 
+      <ng-template #viewMode>
+        <span (dblclick)="startEdit($event)">
+          {{ item.name }}
+        </span>
+        <app-button-component 
+          [Some_expnation]="Deleted_tooltip"
+          (click)="onRemove($event)" 
+          class="button--delete">
+          Delete
+        </app-button-component>
+      </ng-template>
+    </li>
   </ul>
 </ng-template>
