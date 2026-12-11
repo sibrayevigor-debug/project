@@ -1,4 +1,5 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Router } from '@angular/router'; 
 import { Text } from '../../services/todo-service/todo-service.service';
 
 @Component({
@@ -13,6 +14,8 @@ export class ToDoListItemComponent {
   @Output() edit = new EventEmitter<{editItem: string; id: number}>();
   @Output() status = new EventEmitter<{statusItem: boolean; id: number}>();
 
+  constructor(private router: Router) {}
+
   Edit_mode = false;
   editItem ='';
   statusItem = false;
@@ -21,14 +24,13 @@ export class ToDoListItemComponent {
   Deleted_tooltip ="Delet todo";
   Edit_tooltip ="Save todo";
 
-  Add_selectedItemId(id: number, event: MouseEvent): void {
-  this.item.selectedItemId = this.item.selectedItemId===null?id:null;
-
-  const target = event.target as HTMLElement;
-  if (target.tagName !== 'INPUT') {
-    this.Edit_mode = false;
-    }
+  Add_selectedItemId(id: number, event: Event): void {
+  // Не переходим по маршруту, если включен режим редактирования
+  if (this.Edit_mode) {
+    return;
   }
+  this.router.navigate(['/tasks', id]);
+}
 
   startEdit(event: Event): void {
     event.stopPropagation(); // Блокируем срабатывание клика на <li>
