@@ -22,7 +22,7 @@ export class ToDoListItemComponent {
   Edit_tooltip ="Save todo";
 
   Add_selectedItemId(id: number, event: MouseEvent): void {
-  this.item.selectedItemId = id;
+  this.item.selectedItemId = this.item.selectedItemId===null?id:null;
 
   const target = event.target as HTMLElement;
   if (target.tagName !== 'INPUT') {

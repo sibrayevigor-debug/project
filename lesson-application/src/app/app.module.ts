@@ -13,6 +13,7 @@ import { ToDoListComponent } from './components/to-do-list/to-do-list.component'
 import { ToDoListItemComponent } from './components/to-do-list-item-component/to-do-list-item-component.component';
 import { TodoCreateItemComponent } from './components/todo-create-item/todo-create-item.component';
 import { ToastsComponent } from './components/toasts-component/toasts-component.component';
+import { ToDoItemViewComponent } from './components/to-do-item-view/to-do-item-view.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/tasks', pathMatch: 'full' },
@@ -27,7 +28,8 @@ const routes: Routes = [
     ToDoListComponent,
     ToDoListItemComponent,
     TodoCreateItemComponent,
-    ToastsComponent
+    ToastsComponent,
+    ToDoItemViewComponent
   ],
   imports: [
     BrowserModule,

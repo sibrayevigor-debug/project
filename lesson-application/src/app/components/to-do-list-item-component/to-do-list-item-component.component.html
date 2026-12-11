@@ -5,13 +5,15 @@
 </ng-container>
 
 <!-- Иначе выводим элемент списка -->
-<ng-template #listBlock>
+<ng-template class="horizontal-list" #listBlock>
+  <ul class="horizontal-list">
+   <li>
+    {{ item.status }}
+     <input type="checkbox" [(ngModel)]="statusItem" (ngModelChange)="onStatus()">
+  </li> 
   <li 
     (click)="Add_selectedItemId(item.id, $event)" 
     [class.selected]="selectedItemI_show">
-    
-     {{ item.status }}
-     <input type="checkbox" [(ngModel)]="statusItem" (ngModelChange)="onStatus()">
 
      <ng-container *ngIf="Edit_mode; else viewMode">
      <input [(ngModel)]="editItem"  />
@@ -24,7 +26,6 @@
     </app-button-component>
     </ng-container>
 
-
     <ng-template #viewMode>
       <span (dblclick)="startEdit($event)">
         {{ item.name }}
@@ -36,12 +37,14 @@
       Delete
       </app-button-component>
     </ng-template>
-
+     </li>
+  
     <!-- Выводит  description при нажатии на элемент списка-->
     <ng-container *ngIf="selectedItemI_show" class="description">
+      <li>
       —— {{ item.description }}
-    </ng-container>
-    
-
-  </li>
+      </li>
+    </ng-container>  
+ 
+  </ul>
 </ng-template>

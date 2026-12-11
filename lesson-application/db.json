@@ -3,7 +3,7 @@
     {
       "id": "0",
       "name": "Buy a new gaming laptop",
-      "isLoading": true,
+      "isLoading": false,
       "description": "",
       "selectedItemId": null,
       "status": "InProgress"
@@ -11,10 +11,10 @@
     {
       "id": "1",
       "name": "Complete previous task",
-      "isLoading": true,
+      "isLoading": false,
       "description": "",
       "selectedItemId": null,
-      "status": "InProgress"
+      "status": "Completed"
     },
     {
       "id": "2",
