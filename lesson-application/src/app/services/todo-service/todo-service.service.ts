@@ -25,6 +25,10 @@ export class TodoServiceService {
     return this.http.get<Text[]>(this.apiUrl);
   }
 
+  getItemById(id: string | number) {
+  return this.http.get<Text>(`${this.apiUrl}/${id}`);
+}
+
   addItem(item: Omit<Text, 'id'>) {
     return this.http.post<Text>(this.apiUrl, item);
   }

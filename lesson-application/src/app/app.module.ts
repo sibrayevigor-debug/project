@@ -17,9 +17,12 @@ import { ToDoItemViewComponent } from './components/to-do-item-view/to-do-item-v
 
 const routes: Routes = [
   { path: '', redirectTo: '/tasks', pathMatch: 'full' },
-  {path: 'tasks', component: ToDoListComponent},
+  {path: 'tasks', component: ToDoListComponent,
+    children:[{
+      path:':id', component: ToDoItemViewComponent
+    }]
+  },
   {path: '**', redirectTo: ''}
-  
 ];
 
 @NgModule({
