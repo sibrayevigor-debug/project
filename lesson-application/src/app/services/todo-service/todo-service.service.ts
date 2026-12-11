@@ -8,7 +8,6 @@ export interface Text {
   name: string;
   isLoading: boolean;
   description:string;
-  selectedItemId:number | null;
   status: TaskStatus;
    
 }

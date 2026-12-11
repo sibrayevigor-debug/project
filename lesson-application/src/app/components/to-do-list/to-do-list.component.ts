@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router'; 
 import { TaskStatus, TASK_STATUSES, TodoServiceService, Text } from '../../services/todo-service/todo-service.service';
 import { ToastService } from '../../services/toast-service/toast-service.service';
 import { Item } from '../todo-create-item/todo-create-item.component';
@@ -16,7 +17,14 @@ export class ToDoListComponent implements OnInit{
   statuses = TASK_STATUSES;
   texts: Text[] = [];
 
-  constructor(private toastService: ToastService , private todoService: TodoServiceService) {}
+  constructor(
+    private toastService: ToastService , 
+    private todoService: TodoServiceService,
+    private router: Router) {}
+
+   Add_selectedItemId(id: number): void {
+  this.router.navigate(['/tasks', id]);
+  }
 
     // Загрузка задач из Fake API (GET)
   loadTodos(): void {
@@ -48,7 +56,6 @@ export class ToDoListComponent implements OnInit{
     name: newItem.name,
     isLoading: true,
     description: newItem.description,
-    selectedItemId: null,
     status: 'InProgress' as TaskStatus
   };
 

@@ -24,13 +24,6 @@ export class ToDoListItemComponent {
   Deleted_tooltip ="Delet todo";
   Edit_tooltip ="Save todo";
 
-  Add_selectedItemId(id: number, event: Event): void {
-  // Не переходим по маршруту, если включен режим редактирования
-  if (this.Edit_mode) {
-    return;
-  }
-  this.router.navigate(['/tasks', id]);
-}
 
   startEdit(event: Event): void {
     event.stopPropagation(); // Блокируем срабатывание клика на <li>
@@ -54,7 +47,4 @@ export class ToDoListItemComponent {
   return this.item.isLoading;
   }
 
-  get selectedItemI_show(): boolean {
-  return this.item.selectedItemId != null;
-  }
 }

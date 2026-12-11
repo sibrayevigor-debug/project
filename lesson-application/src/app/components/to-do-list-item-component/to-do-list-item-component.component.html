@@ -11,10 +11,7 @@
     {{ item.status }}
      <input type="checkbox" [(ngModel)]="statusItem" (ngModelChange)="onStatus()">
   </li> 
-  <li 
-    (click)="Add_selectedItemId(item.id, $event)" 
-    [class.selected]="selectedItemI_show">
-
+  <li >
      <ng-container *ngIf="Edit_mode; else viewMode">
      <input [(ngModel)]="editItem"  />
       <app-button-component

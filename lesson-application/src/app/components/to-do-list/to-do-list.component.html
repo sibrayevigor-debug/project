@@ -11,16 +11,17 @@
   </select>
 
   <ul>
+    
     <app-to-do-list-item-component
-      *ngFor="let text of filteredTexts"
-      [item]="text"
-      (delete)="onDelete($event)"
-      (edit)="onEdit($event)"
-      (status)="onStatus($event)">
+    *ngFor="let text of filteredTexts"
+    [item]="text"
+    (click)="Add_selectedItemId(text.id)"
+    (delete)="onDelete($event)"
+    (edit)="onEdit($event)"
+    (status)="onStatus($event)">
     </app-to-do-list-item-component>
+    <router-outlet></router-outlet>
   </ul>
-
-  <!-- Сюда Angular подставит ToDoItemViewComponent при переходе на tasks/:id -->
 
   <app-todo-create-item (ITEM)="onAdd($event)"></app-todo-create-item>
 </div>
