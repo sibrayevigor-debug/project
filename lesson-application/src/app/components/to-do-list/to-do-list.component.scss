@@ -14,6 +14,13 @@ body {
    padding: 30px;
    border-radius: 8px;
    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+   
+}
+
+.layout-container {
+  display: flex;
+  align-items: flex-start; /* выравнивает список и блок с описанием по верхнему краю */
+  gap: 20px; 
 }
 
 select{
@@ -27,6 +34,9 @@ ul {
    display: flex;
    flex-direction: column;
    gap: 10px;
+   margin: 0;               
+  padding: 0;
+  list-style: none;
 }
 /* Стили для формы */
 form {
@@ -48,6 +58,9 @@ form {
     --mdc-outlined-text-field-input-text-color: #000000;
 }
 
+.right-block {
+  flex: 1;                
+}
 
 
 

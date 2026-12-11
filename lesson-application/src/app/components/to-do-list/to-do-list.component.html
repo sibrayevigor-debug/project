@@ -10,8 +10,8 @@
     </option>
   </select>
 
+  <div class="layout-container">
   <ul>
-    
     <app-to-do-list-item-component
     *ngFor="let text of filteredTexts"
     [item]="text"
@@ -20,9 +20,11 @@
     (edit)="onEdit($event)"
     (status)="onStatus($event)">
     </app-to-do-list-item-component>
-    <router-outlet></router-outlet>
   </ul>
-
+  <div class="right-block">
+    <router-outlet></router-outlet>
+  </div>
+  </div>
   <app-todo-create-item (ITEM)="onAdd($event)"></app-todo-create-item>
 </div>
 
