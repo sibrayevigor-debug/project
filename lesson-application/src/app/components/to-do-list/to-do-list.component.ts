@@ -22,9 +22,7 @@ export class ToDoListComponent implements OnInit{
   loadTodos(): void {
     this.todoService.getItems().subscribe((items) => {
       this.texts = items.map((item) => ({
-        ...item,
-        isLoading: true,
-        selectedItemId: null,
+        ...item
       }));
     });
   }
@@ -48,14 +46,14 @@ export class ToDoListComponent implements OnInit{
     const payload = {
     id: String(newId), // В json-server v1+ id должен быть строкой
     name: newItem.name,
-    isLoading: false,
+    isLoading: true,
     description: newItem.description,
     selectedItemId: null,
     status: 'InProgress' as TaskStatus
   };
 
     this.todoService.addItem(payload).subscribe((createdItem)=>{
-    const addedItem = { ...createdItem, isLoading: true };
+    const addedItem = { ...createdItem};
     this.texts.push(addedItem);
     this.toastService.showToast(`Task «${createdItem.name}» add`);
   });
@@ -71,8 +69,7 @@ export class ToDoListComponent implements OnInit{
      const editTitle = item.name;
      const updatedItem = {
     ...item,
-    name: data.editItem,
-    isLoading: false, // оставляем поле, чтобы соответствовать типу Text
+    name: data.editItem
     };
 
     this.todoService.updateItem(updatedItem).subscribe(()=>{
@@ -90,8 +87,7 @@ export class ToDoListComponent implements OnInit{
      data.statusItem === true ? 'Completed' : 'InProgress';
      const updatedItem = {
     ...item,
-    status: newStatus,
-    isLoading: false, // оставляем поле, чтобы соответствовать типу Text
+    status: newStatus
     };
 
     this.todoService.updateItem(updatedItem).subscribe(()=>{
@@ -108,12 +104,10 @@ export class ToDoListComponent implements OnInit{
  
   this.todoService.getItems().subscribe((items) => {
     this.texts = items.map((item) => ({
-      ...item,
-      isLoading: true,
+      ...item
     }));
   });
 
- 
   setInterval(() => {
     this.texts.forEach((text) => {
       text.isLoading = false;

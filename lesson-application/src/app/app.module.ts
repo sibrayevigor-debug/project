@@ -5,6 +5,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'; // нужен для Angular Material
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { RouterModule, Routes } from '@angular/router';
 
 import { AppComponent } from './app.component';
 import { SharedModule } from './modules/shared/shared.module';
@@ -12,6 +13,13 @@ import { ToDoListComponent } from './components/to-do-list/to-do-list.component'
 import { ToDoListItemComponent } from './components/to-do-list-item-component/to-do-list-item-component.component';
 import { TodoCreateItemComponent } from './components/todo-create-item/todo-create-item.component';
 import { ToastsComponent } from './components/toasts-component/toasts-component.component';
+
+const routes: Routes = [
+  { path: '', redirectTo: '/tasks', pathMatch: 'full' },
+  {path: 'tasks', component: ToDoListComponent},
+  {path: '**', redirectTo: ''}
+  
+];
 
 @NgModule({
   declarations: [
@@ -28,7 +36,8 @@ import { ToastsComponent } from './components/toasts-component/toasts-component.
     HttpClientModule,
     MatInputModule,
     MatFormFieldModule,
-    SharedModule
+    SharedModule,
+    RouterModule.forRoot(routes)
   ],
   providers: [],
   bootstrap: [AppComponent]
