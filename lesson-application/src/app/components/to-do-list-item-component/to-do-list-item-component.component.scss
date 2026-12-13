@@ -1,29 +1,27 @@
-/* Элемент списка задач */
-li {
-  display: flex;          
-  align-items: center;   
-  gap: 12px;             
-  color: #000000;
-  background-color: #d4c4d4;
-  padding: 10px;
-  align-items: stretch;
-  margin-bottom: 10px; 
-  cursor: pointer;   
-}
-
-/* Горизонтальное расположение элементов внутри <ul> */
+/* Контейнер строки */
 .horizontal-list {
-  display: flex;          
-  flex-direction: row;    
+  display: grid;
+  grid-template-columns: 140px 1fr; /* 1-я колонка фиксированная (140px), 2-я занимает остаток */
   gap: 16px;              
   list-style: none;       
   padding: 0;             
-  margin: 0;  
-  flex-direction: row;            
+  margin: 0 0 10px 0;     /* отступ между строками перенесли сюда */ 
+  align-items: stretch;   /* растягиваем li по высоте друг друга */
 }
 
-/* Подсветка активного элемента (когда маршрут совпадает) */
-.selected li{
+/* Сами колонки (ячейки) */
+li {
+  display: flex;          
+  align-items: center;    
+  justify-content: space-between; 
+  color: #000000;
+  background-color: #d4c4d4;
+  padding: 10px;
+  cursor: pointer;   
+}
+
+/* Подсветка выбранного элемента */
+.selected li {
   background-color: #b7d0df;
   cursor: default;
 }

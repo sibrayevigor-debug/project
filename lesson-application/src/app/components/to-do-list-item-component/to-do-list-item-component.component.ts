@@ -31,6 +31,7 @@ export class ToDoListItemComponent {
   // Включение режима редактирования (по двойному клику по названию)
   startEdit(event: Event): void {
     event.stopPropagation(); // Блокируем срабатывание клика на <li>
+     this.editItem = this.item.name;    
     this.Edit_mode = true;
   }
 
@@ -43,6 +44,7 @@ export class ToDoListItemComponent {
   // Отправка новых данных в родителя
   onEdit(): void {
     this.edit.emit({editItem: this.editItem,id: this.item.id });
+    this.Edit_mode = false;
   }
   
    // Отправка нового статуса в родителя

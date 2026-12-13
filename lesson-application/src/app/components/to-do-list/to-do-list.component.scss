@@ -62,7 +62,9 @@ form {
 
 /* Правая колонка (просмотр задачи) растягивается на доступное место */
 .right-block {
-  flex: 1;                
+    flex: 1;                
+    min-width: 200px; 
+    padding-left: 10px;               
 }
 
 

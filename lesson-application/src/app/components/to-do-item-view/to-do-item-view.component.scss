@@ -1,4 +1,37 @@
-li{
+/* Стили для самой формы */
+.task-details-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Расстояние между полями */
   background-color: #b7d0df;
-  cursor: default;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  width: 100%;
+  box-sizing: border-box;
+
+  h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: #333;
+  }
+}
+
+  textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #ffffff;
+    resize: vertical; /* Позволяет менять высоту только textarea */
+    
+    /* Делаем поля визуально "только для чтения" */
+    &[readonly] {
+      background-color: #f1f1f1;
+      color: #666;
+      cursor: default;
+      border-color: #e0e0e0;
+    }
 }

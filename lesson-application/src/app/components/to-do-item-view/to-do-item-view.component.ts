@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TodoServiceService} from '../../services/todo-service/todo-service.service';
-import { Item } from '../todo-create-item/todo-create-item.component';
+import { TodoServiceService, Text} from '../../services/todo-service/todo-service.service';
 
 @Component({
   selector: 'app-to-do-item-view',
@@ -9,7 +8,7 @@ import { Item } from '../todo-create-item/todo-create-item.component';
   styleUrls: ['./to-do-item-view.component.scss']
 })
 export class ToDoItemViewComponent implements OnInit {
-  item?: Item;
+  item?: Text; // Меняем Item на Text
 
   constructor(
     private route: ActivatedRoute,
