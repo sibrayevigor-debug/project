@@ -1,23 +1,48 @@
 /* Контейнер строки */
 .horizontal-list {
   display: grid;
-  grid-template-columns: 140px 1fr; /* 1-я колонка фиксированная (140px), 2-я занимает остаток */
-  gap: 16px;              
-  list-style: none;       
-  padding: 0;             
-  margin: 0 0 10px 0;     /* отступ между строками перенесли сюда */ 
-  align-items: stretch;   /* растягиваем li по высоте друг друга */
+  grid-template-columns: 110px 1fr; 
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px 0;
 }
 
 /* Сами колонки (ячейки) */
 li {
-  display: flex;          
-  align-items: center;    
-  justify-content: space-between; 
-  color: #000000;
+  display: flex;
+  align-items: center;
   background-color: #d4c4d4;
   padding: 10px;
-  cursor: pointer;   
+  cursor: pointer;
+}
+
+/* Стили ИМЕННО для второй колонки (где текст/инпут и кнопка) */
+li:nth-child(2) {
+  justify-content: space-between; 
+  gap: 10px; 
+  overflow: hidden; 
+}
+
+/* ТЕКСТ (в режиме просмотра) */
+li:nth-child(2) span {
+  flex: 1; 
+  min-width: 0; 
+  word-wrap: break-word; 
+}
+
+/* 5. ИНПУТ (в режиме редактирования) */
+li:nth-child(2) input {
+  flex: 1; 
+  min-width: 0; 
+  width: 100%;
+  padding: 4px 8px;
+  box-sizing: border-box;
+}
+
+/* Кнопка (Delete / Save) */
+li:nth-child(2) app-button-component {
+  flex-shrink: 0; 
 }
 
 /* Подсветка выбранного элемента */
