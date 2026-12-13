@@ -12,9 +12,13 @@ import { Item } from '../todo-create-item/todo-create-item.component';
 
 export class ToDoListComponent implements OnInit {
   
-  
+    // Текущий фильтр по статусу (null — показать все задачи)
   filterStatus: TaskStatus | null = null;
+
+    // Список доступных статусов (берётся из константы сервиса)
   statuses = TASK_STATUSES;
+
+   // Массив задач, отображаемых на странице
   texts: Text[] = [];
 
   constructor(
@@ -22,6 +26,7 @@ export class ToDoListComponent implements OnInit {
     private todoService: TodoServiceService,
     private router: Router) {}
 
+  // Переход на страницу просмотра конкретной задачи по её id
   Add_selectedItemId(id: number): void {
   this.router.navigate(['/tasks', id]);
   }
@@ -50,6 +55,7 @@ export class ToDoListComponent implements OnInit {
 
  // Добавление (POST)
   onAdd(newItem:Item ): void {
+    // Генерируем новый id как максимум существующих + 1
     const newId: number = Math.max(0, ...this.texts.map(item => item.id)) + 1;
     const payload = {
     id: String(newId), // В json-server v1+ id должен быть строкой
@@ -64,34 +70,33 @@ export class ToDoListComponent implements OnInit {
     this.texts.push(addedItem);
     this.toastService.showToast(`Task «${createdItem.name}» add`);
   });
-
   }
 
-  // Редактирование названия (PUT / PATCH)
+  // Редактирование названия (PUT)
   onEdit(data: { editItem: string; id: string | number}): void {
      const stringId = String(data.id);
      const item = this.texts.find(item => String(item.id) === stringId);
-     if (!item) return
+     if (!item) return// не нашли — выходим
       
-     const editTitle = item.name;
+     const editTitle = item.name;// старое имя для сообщения
      const updatedItem = {
     ...item,
     name: data.editItem
     };
 
     this.todoService.updateItem(updatedItem).subscribe(()=>{
-      item.name = data.editItem;
+      item.name = data.editItem;// обновляем локально
       this.toastService.showToast(`Task «${editTitle}» change to «${data.editItem}»`);});
   }
 
- // Изменение статуса (PUT / PATCH)
+ // Изменение статуса задачи (PUT)
   onStatus(data: {statusItem: boolean; id: string | number}): void {
     const stringId = String(data.id);
      const item = this.texts.find(item => String(item.id) === stringId);
      if (!item) return
       
-     const newStatus: TaskStatus =
-     data.statusItem === true ? 'Completed' : 'InProgress';
+     // true из чекбокса → Completed, иначе InProgress
+     const newStatus: TaskStatus = data.statusItem === true ? 'Completed' : 'InProgress';
      const updatedItem = {
     ...item,
     status: newStatus
@@ -102,18 +107,21 @@ export class ToDoListComponent implements OnInit {
       this.toastService.showToast(`Task «${item.name}» change to «${item.status}»`);});
   }
 
+   // Обработчик смены фильтра (вызывается из <select>)
   onStatusFilterChange(status: TaskStatus | null): void {
     this.filterStatus = status;
   }
 
-  
   ngOnInit(): void {
+    // Первичная загрузка задач при инициализации компонента
   this.todoService.getItems().subscribe((items) => {
     this.texts = items.map((item) => ({
       ...item
     }));
   });
 
+    // Через 500 мс снимаем флаг isLoading у всех задач
+    // (имитация окончания «загрузки» — убирает спиннеры)
   setInterval(() => {
     this.texts.forEach((text) => {
       text.isLoading = false;
@@ -121,7 +129,8 @@ export class ToDoListComponent implements OnInit {
   }, 500);
   }
 
-
+  // Геттер возвращает отфильтрованный список: если фильтр null — все задачи,
+  // иначе — только совпадающие по статусу
   get filteredTexts() {
     if (this.filterStatus === null) {
       return this.texts;

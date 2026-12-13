@@ -1,4 +1,7 @@
+<!-- Форма добавления задачи; ngSubmit вызывает onBroadcast -->
 <form form class="vertical-form"  (ngSubmit)="onBroadcast(newName, newDescription)">
+
+     <!-- Поле ввода названия -->
     <mat-form-field appearance="outline" class="Add_form">
       <mat-label>Add your new todo</mat-label>
       <input 
@@ -7,7 +10,7 @@
         [(ngModel)]="newName">
     </mat-form-field>
 
-    <!-- Второе поле: TextArea в отдельном mat-form-field -->
+    <!-- Поле ввода описания (textarea) -->
     <mat-form-field appearance="outline" class="Add_form">
       <mat-label>Description</mat-label>
       <textarea 
@@ -19,7 +22,7 @@
       </textarea>
     </mat-form-field>
 
-    
+    <!-- Кнопка «Add task»: неактивна, пока не введено название -->
     <app-button-component 
     class= "button--add"
     [Some_expnation] ="tooltip"  

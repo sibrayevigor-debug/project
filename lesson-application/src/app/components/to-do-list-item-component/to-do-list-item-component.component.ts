@@ -9,40 +9,48 @@ import { Text } from '../../services/todo-service/todo-service.service';
 })
 
 export class ToDoListItemComponent {
+   // Задача, переданная от родителя (обязательный Input)
   @Input({ required: true }) item!: Text;
-  @Output() delete = new EventEmitter<number>();
-  @Output() edit = new EventEmitter<{editItem: string; id: number}>();
-  @Output() status = new EventEmitter<{statusItem: boolean; id: number}>();
+
+  // События, эмитимые в родительский компонент
+  @Output() delete = new EventEmitter<number>();                              // удаление
+  @Output() edit = new EventEmitter<{editItem: string; id: number}>();        // редактирование
+  @Output() status = new EventEmitter<{statusItem: boolean; id: number}>();   // смена статуса
 
   constructor(private router: Router) {}
 
-  Edit_mode = false;
-  editItem ='';
-  statusItem = false;
+  Edit_mode = false;   // флаг режима редактирования
+  editItem ='';        // введённое новое имя
+  statusItem = false;  // состояние чекбокса статуса
   
 
   Deleted_tooltip ="Delet todo";
   Edit_tooltip ="Save todo";
 
 
+  // Включение режима редактирования (по двойному клику по названию)
   startEdit(event: Event): void {
     event.stopPropagation(); // Блокируем срабатывание клика на <li>
     this.Edit_mode = true;
   }
 
+  // Обработчик кнопки «Delete»
   onRemove(event: Event): void {
     event.stopPropagation();
     this.delete.emit(this.item.id);
   }
 
+  // Отправка новых данных в родителя
   onEdit(): void {
     this.edit.emit({editItem: this.editItem,id: this.item.id });
   }
   
+   // Отправка нового статуса в родителя
    onStatus(): void {
     this.status.emit({statusItem: this.statusItem,id: this.item.id});
   }
 
+   // Геттер для удобного доступа к флагу загрузки элемента
   get isLoading(): boolean {
   return this.item.isLoading;
   }

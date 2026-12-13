@@ -1,6 +1,6 @@
-
 import { Component, EventEmitter, Output } from '@angular/core';
 
+// Интерфейс новой задачи, которую эмитит форма
 export interface Item {
   name: string;
   description:string;  
@@ -13,12 +13,14 @@ export interface Item {
 })
 export class TodoCreateItemComponent {
   
+  // Событие «новая задача создана» — ловит родитель
   @Output() ITEM = new EventEmitter<Item>();
 
-  newName ='';
-  newDescription=' ';
-  tooltip ='Add todo';
+  newName ='';             // название задачи
+  newDescription=' ';      // описание задачи
+  tooltip ='Add todo';     // текст тултипа на кнопке
 
+  // Отправляет данные формы родителю
   onBroadcast(newName: string, newDescription: string): void{
     const newItem: Item =
     {

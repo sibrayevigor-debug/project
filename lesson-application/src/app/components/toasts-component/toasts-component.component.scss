@@ -1,3 +1,4 @@
+/* Фиксированный контейнер в правом нижнем углу */
 .toast-container {
       position: fixed;
       bottom: 20px;
@@ -9,7 +10,8 @@
       max-width: 320px;
     }
 
-    .toast-item {
+/* Одно уведомление */
+.toast-item {
       background-color: #323232;
       color: #ffffff;
       padding: 12px 18px;
@@ -21,12 +23,13 @@
       animation: fadeIn 0.25s ease-out;
     }
 
-    @keyframes fadeIn {
-      from {
+/* Одно уведомление */
+@keyframes fadeIn {
+    from {
         opacity: 0;
         transform: translateY(15px);
       }
-      to {
+    to {
         opacity: 1;
         transform: translateY(0);
       }

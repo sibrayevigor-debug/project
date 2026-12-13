@@ -1,5 +1,4 @@
 <!-- Показываем спиннер, если идет загрузка -->
- 
 <ng-container *ngIf="isLoading; else listBlock">
   <div class="spinner-container">
     <app-loading-spinner></app-loading-spinner>
@@ -8,9 +7,12 @@
 
 <!-- Иначе выводим элемент списка -->
 <ng-template #listBlock>
+  <!-- Клик по <ul> ведёт на страницу просмотра задачи; routerLinkActive добавляет класс -->
   <ul class="horizontal-list" 
       [routerLink]="['/tasks', item.id]" 
       routerLinkActive="selected">
+
+    <!-- Первый <li>: статус + чекбокс -->
     <li>
       {{ item.status }}
       <input type="checkbox" 
@@ -18,8 +20,11 @@
              (ngModelChange)="onStatus()"
              (click)="$event.stopPropagation()">
     </li> 
+
+    <!-- Второй <li>: либо редактирование, либо просмотр -->
     <li>
       <ng-container *ngIf="Edit_mode; else viewMode">
+        <!-- Режим редактирования -->
         <input [(ngModel)]="editItem" (click)="$event.stopPropagation()" />
         <app-button-component
           [Disable_active]="!editItem" 
@@ -30,6 +35,7 @@
         </app-button-component>
       </ng-container>
 
+      <!-- Режим просмотра -->
       <ng-template #viewMode>
         <span (dblclick)="startEdit($event)">
           {{ item.name }}

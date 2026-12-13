@@ -10,7 +10,6 @@ import { Item } from '../todo-create-item/todo-create-item.component';
 })
 export class ToDoItemViewComponent implements OnInit {
   item?: Item;
-  id?: number;
 
   constructor(
     private route: ActivatedRoute,

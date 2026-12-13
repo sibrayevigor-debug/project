@@ -1,11 +1,12 @@
+/* Вертикальная форма добавления задачи */
 form {
    display: flex;
   flex-direction: column;
   gap: 8px; 
-  max-width: 550px; /* Опционально: ограничение ширины */         
+  max-width: 550px;          
 }
 
-/* Стили для поля ввода */
+/* Поле ввода формы */
 .Add_form{
     flex: 1;
     min-width: 0;

@@ -1,3 +1,4 @@
+/* Элемент списка задач */
 li {
   display: flex;          
   align-items: center;   
@@ -10,6 +11,7 @@ li {
   cursor: pointer;   
 }
 
+/* Горизонтальное расположение элементов внутри <ul> */
 .horizontal-list {
   display: flex;          
   flex-direction: row;    
@@ -20,11 +22,13 @@ li {
   flex-direction: row;            
 }
 
+/* Подсветка активного элемента (когда маршрут совпадает) */
 .selected li{
   background-color: #b7d0df;
   cursor: default;
 }
 
+/* Контейнер спиннера загрузки */
 .spinner-container {
   display: flex;
   justify-content: center;

@@ -1,4 +1,4 @@
-/* Стили для всего тела страницы */
+/* Стили для всего тела страницы — центрируем приложение */
 body {
     display: flex;     
     justify-content: center;
@@ -7,7 +7,7 @@ body {
     padding-top: 40px;
 }
 
-/* Стили для белой карточки приложения */
+/* Белая карточка приложения */
 .todo-container{
    width: 550px;
    background-color: #ffffff;
@@ -17,9 +17,10 @@ body {
    
 }
 
+/* Флекс-контейнер: слева список, справа просмотр задачи */
 .layout-container {
   display: flex;
-  align-items: flex-start; /* выравнивает список и блок с описанием по верхнему краю */
+  align-items: flex-start; 
   gap: 20px; 
 }
 
@@ -27,7 +28,7 @@ select{
    cursor: pointer; 
 }
 
-/* Стили для списка задач */
+/* Список задач: убираем маркеры, добавляем отступы между элементами */
 ul {
    list-style: none;
    padding-left: 0;
@@ -38,7 +39,8 @@ ul {
   padding: 0;
   list-style: none;
 }
-/* Стили для формы */
+
+/* Форма добавления задачи */
 form {
   display: flex;
   flex-direction: column;
@@ -46,7 +48,7 @@ form {
   max-width: 550px; /* Опционально: ограничение ширины */         
 }
 
-/* Стили для поля ввода */
+/* Поле ввода в форме */
 .Add_form{
     flex: 1;
     min-width: 0;
@@ -58,6 +60,7 @@ form {
     --mdc-outlined-text-field-input-text-color: #000000;
 }
 
+/* Правая колонка (просмотр задачи) растягивается на доступное место */
 .right-block {
   flex: 1;                
 }
