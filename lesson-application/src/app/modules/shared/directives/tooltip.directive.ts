@@ -6,8 +6,12 @@ import { TooltipComponent } from '../components/tooltip/tooltip.component';
 })
 export class TooltipDirective implements OnDestroy {
 
+  // Текст подсказки, передается из HTML: [tooltip]="'Текст'" или просто tooltip="Текст"
   @Input() tooltip='';
+
+  // Ссылка на динамически созданный компонент (чтобы потом можно было его уничтожить)
   private componentRef: ComponentRef<any> | null = null;
+
 
   constructor(
     private elementRef: ElementRef,
@@ -18,7 +22,7 @@ export class TooltipDirective implements OnDestroy {
      }
      
 
-      // Исчезновение
+      // Событие: курсор уходит с элемента
       @HostListener('mouseleave')
       omMouseLeave():void{
         this.destroy();
@@ -29,6 +33,7 @@ export class TooltipDirective implements OnDestroy {
         this.destroy();
       }
 
+       // Метод уничтожения тултипа
       destroy():void{
         if(this.componentRef !==null){
           this.appRef.detachView(this.componentRef.hostView);
@@ -37,7 +42,7 @@ export class TooltipDirective implements OnDestroy {
         }
       }
 
-     // Появление по наведению
+     // Событие: курсор наведен на элемент
      @HostListener('mouseenter')
      onMouseEnter():void{
       if(this.componentRef === null){
@@ -54,6 +59,7 @@ export class TooltipDirective implements OnDestroy {
       }
      }
 
+     // Установка текста и позиции для тултипа
      private setTooltipComponentProperty(){
       if(this.componentRef !== null){
         this.componentRef.instance.tooltip = this.tooltip;
