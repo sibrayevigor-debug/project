@@ -15,6 +15,7 @@ body {
    border-radius: 8px;
    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
    
+   
 }
 
 /* Флекс-контейнер: слева список, справа просмотр задачи */
@@ -26,6 +27,9 @@ body {
 
 select{
    cursor: pointer; 
+   display: block;     
+   margin-bottom: 20px; 
+   padding: 4px 8px; 
 }
 
 /* Список задач: убираем маркеры, добавляем отступы между элементами */

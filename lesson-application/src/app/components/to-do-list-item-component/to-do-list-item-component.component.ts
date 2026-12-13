@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { Router } from '@angular/router'; 
 import { Text } from '../../services/todo-service/todo-service.service';
 
@@ -8,7 +8,7 @@ import { Text } from '../../services/todo-service/todo-service.service';
   styleUrls: ['./to-do-list-item-component.component.scss']
 })
 
-export class ToDoListItemComponent {
+export class ToDoListItemComponent implements OnInit{
    // Задача, переданная от родителя (обязательный Input)
   @Input({ required: true }) item!: Text;
 
@@ -50,6 +50,10 @@ export class ToDoListItemComponent {
    // Отправка нового статуса в родителя
    onStatus(): void {
     this.status.emit({statusItem: this.statusItem,id: this.item.id});
+  }
+
+    ngOnInit(): void {
+    this.statusItem = this.item.status === 'Completed';
   }
 
    // Геттер для удобного доступа к флагу загрузки элемента
