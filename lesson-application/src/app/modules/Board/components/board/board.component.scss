@@ -17,6 +17,15 @@ body {
 
 .board-columns {
     display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
     gap: 40px; 
     align-items: flex-start;
+}
+
+.board-column {
+  min-width: 0; 
+  box-sizing: border-box; /* Чтобы padding не увеличивал ширину сверх 100% */
+  overflow-wrap: anywhere; /* Разрывает слишком длинные слова на границе блока */
+  word-break: break-word;  /* Запасной вариант для старых браузеров */ 
 }
