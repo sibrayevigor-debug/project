@@ -19,17 +19,17 @@
     {
       "id": "2",
       "name": "Create some Angular app",
-      "isLoading": true,
+      "isLoading": false,
       "description": "",
       "selectedItemId": null,
-      "status": "InProgress"
+      "status": "Completed"
     },
     {
       "id": "Xoo56HtXNzs",
       "name": "rrr",
-      "isLoading": true,
+      "isLoading": false,
       "description": " tttt",
-      "status": "InProgress"
+      "status": "Completed"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
