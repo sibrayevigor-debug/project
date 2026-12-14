@@ -65,9 +65,8 @@ export class ToDoListComponent implements OnInit {
     status: 'InProgress' as TaskStatus
   };
 
-    this.todoService.addItem(payload).subscribe((createdItem)=>{
-    const addedItem = { ...createdItem};
-    this.texts.push(addedItem);
+    this.todoService.addItem(payload).subscribe((createdItem: Text)=>{
+    const addedItem = [...this.texts,{ ...createdItem}];
     this.toastService.showToast(`Task «${createdItem.name}» add`);
   });
   }

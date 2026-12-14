@@ -17,10 +17,10 @@ export class ToDoItemViewComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
-      const idParam = params.get('id'); // тип string | null
+      const id = params.get('id'); // тип string | null
 
-      if (idParam !== null) {
-        this.todoService.getItemById(idParam).subscribe(data => {
+      if (id !== null) {
+        this.todoService.getItemById(id).subscribe(data => {
           this.item = data;
         });
       }
