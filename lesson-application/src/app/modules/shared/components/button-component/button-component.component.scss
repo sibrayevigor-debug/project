@@ -24,6 +24,10 @@ button{
   border-radius: 2px;            
 }
 
+:host(.button--navigat) button{
+    background-color: #686f97;  
+}
+
 /* Стили для отключённой кнопки */
 button:disabled {
   background-color: #b4b3b3;

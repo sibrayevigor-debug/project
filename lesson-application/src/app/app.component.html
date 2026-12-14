@@ -481,8 +481,24 @@
 <!-- * * * * * * * * * * End of Placeholder * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
-<nav>
-  <a routerLink="/tasks" routerLinkActive="active">Задачи</a>
-  <a routerLink="/board" routerLinkActive="active">Доска</a>
+
+<div class="todo-container">
+<nav class="nav-menu">
+  <app-button-component 
+    routerLink="/tasks" 
+    routerLinkActive="active"
+    Some_expnation="go to the Backlog"
+     class="button--navigat">
+    Backlog
+  </app-button-component>
+
+  <app-button-component 
+    routerLink="/board" 
+    routerLinkActive="active"
+    Some_expnation="go to the Board"
+     class="button--navigat">
+     Board
+  </app-button-component>
 </nav>
+
 <router-outlet></router-outlet>
