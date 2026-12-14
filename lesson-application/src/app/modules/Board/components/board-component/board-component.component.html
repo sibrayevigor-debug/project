@@ -1,0 +1,14 @@
+<div [ngSwitch]="item.status">
+  <!-- Сработает, если item.status === 'InProgress' -->
+  <div *ngSwitchCase="'InProgress'" class="board-card badge-progress">
+    {{ item.name }}
+  </div>
+
+  <!-- Сработает, если item.status === 'Completed' -->
+  <div *ngSwitchCase="'Completed'" class="board-card badge-done">
+    {{ item.name }}
+  </div>
+</div>
+
+
+

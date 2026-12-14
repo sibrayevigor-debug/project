@@ -2,10 +2,12 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule, Routes } from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
 
 import { AppComponent } from './app.component';
 import { SharedModule } from './modules/shared/shared.module';
-import { BacklogModule } from './modules/Backlog/Backlog.module';
+
+
 
 const routes: Routes = [
   { path: '', redirectTo: '/tasks', pathMatch: 'full' },
@@ -13,6 +15,8 @@ const routes: Routes = [
     path: 'tasks',
     loadChildren: () => import('./modules/Backlog/Backlog.module').then(m => m.BacklogModule)
   },
+  {path: 'board',
+    loadChildren: () => import('./modules/Board/Board.module').then(m => m.BoardModule)},
   { path: '**', redirectTo: '/tasks' }
 ];
 
@@ -25,8 +29,8 @@ const routes: Routes = [
     BrowserModule,
     BrowserAnimationsModule,
     SharedModule,
-    BacklogModule,
-     RouterModule.forRoot(routes)
+    HttpClientModule,
+    RouterModule.forRoot(routes)
   ],
   providers: [],
   bootstrap: [AppComponent]
