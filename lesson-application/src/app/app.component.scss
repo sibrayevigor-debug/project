@@ -1,7 +1,17 @@
-.nav-menu {
-  width: 50px; 
-  margin: 0 auto 16px auto; 
+.layout-wrapper {
   display: flex;
-  justify-content: flex-start; 
-  gap: 12px;
+  gap: 12px; 
+  align-items: flex-start; 
+  justify-content: center; 
+
 }
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0; 
+  width: auto; 
+  margin-top: 40px;
+}
+

@@ -5,6 +5,9 @@ button{
   padding: 10px 20px;
   border-radius: 2px;
   cursor: pointer;  
+  width: 100px;
+  height: 40px;
+  flex-shrink: 0;
 }
 
 /* Модификатор: кнопка «Delete» (красная) */

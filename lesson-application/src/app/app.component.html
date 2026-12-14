@@ -482,23 +482,26 @@
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
 
-<div class="todo-container">
-<nav class="nav-menu">
-  <app-button-component 
-    routerLink="/tasks" 
-    routerLinkActive="active"
-    Some_expnation="go to the Backlog"
-     class="button--navigat">
-    Backlog
-  </app-button-component>
+<div class="layout-wrapper">
+  <nav class="nav-menu">
+    <app-button-component 
+      routerLink="/tasks" 
+      routerLinkActive="active"
+      Some_expnation="go to the Backlog"
+      class="button--navigat">
+      Backlog
+    </app-button-component>
 
-  <app-button-component 
-    routerLink="/board" 
-    routerLinkActive="active"
-    Some_expnation="go to the Board"
-     class="button--navigat">
-     Board
-  </app-button-component>
-</nav>
+    <app-button-component 
+      routerLink="/board" 
+      routerLinkActive="active"
+      Some_expnation="go to the Board"
+      class="button--navigat">
+      Board
+    </app-button-component>
+  </nav>
 
-<router-outlet></router-outlet>
+  <router-outlet></router-outlet>
+</div>
+
+
