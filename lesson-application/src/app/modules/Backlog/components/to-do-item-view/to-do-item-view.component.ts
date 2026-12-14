@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TodoServiceService, Text} from '../../services/todo-service/todo-service.service';
+import { TodoServiceService, Text} from '../../../../services/todo-service/todo-service.service';
 
 @Component({
   selector: 'app-to-do-item-view',

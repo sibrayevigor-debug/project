@@ -1,7 +1,7 @@
 import { Component, OnInit} from '@angular/core';
 import { Router } from '@angular/router'; 
-import { TaskStatus, TASK_STATUSES, TodoServiceService, Text } from '../../services/todo-service/todo-service.service';
-import { ToastService } from '../../services/toast-service/toast-service.service';
+import { TaskStatus, TASK_STATUSES, TodoServiceService, Text } from '../../../../services/todo-service/todo-service.service';
+import { ToastService } from '../../../../services/toast-service/toast-service.service';
 import { Item } from '../todo-create-item/todo-create-item.component';
 
 @Component({
