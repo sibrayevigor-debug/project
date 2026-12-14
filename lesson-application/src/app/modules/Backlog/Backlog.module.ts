@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations'; // нужен для Angular Material
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { RouterModule, Routes } from '@angular/router';
@@ -16,13 +15,13 @@ import { ToDoItemViewComponent } from './components/to-do-item-view/to-do-item-v
 import { SharedModule } from '../shared/shared.module';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/tasks', pathMatch: 'full' },
-  {path: 'tasks', component: ToDoListComponent,
-    children:[{
-      path:':id', component: ToDoItemViewComponent
-    }]
-  },
-  {path: '**', redirectTo: ''}
+    {
+    path: '', // Пустая строка, так как префикс 'tasks' задается в AppModule
+    component: ToDoListComponent,
+    children: [
+      { path: ':id', component: ToDoItemViewComponent }
+    ]
+  }
 ];
 
 @NgModule({
@@ -36,13 +35,12 @@ const routes: Routes = [
   ],
   imports: [
     CommonModule,
-    BrowserAnimationsModule,
     FormsModule,
     HttpClientModule,
     MatInputModule,
     MatFormFieldModule,
     SharedModule,
-    RouterModule.forRoot(routes)
+    RouterModule.forChild(routes)
   ],
   exports: [
     ToDoListComponent,
