@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, OnInit } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule, Routes } from '@angular/router';
@@ -6,6 +6,7 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { AppComponent } from './app.component';
 import { SharedModule } from './modules/shared/shared.module';
+import { TodoStorageService } from './services/todo-storage-service/todo-storage-service.service';
 
 
 
@@ -35,4 +36,12 @@ const routes: Routes = [
   providers: [],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule implements OnInit { 
+
+  constructor(private todoService: TodoStorageService) { }
+
+  ngOnInit(): void {
+    this.todoService.loadItems().subscribe();
+  }
+
+}
