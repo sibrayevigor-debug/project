@@ -1,7 +1,9 @@
+
 import { Component, OnInit, OnDestroy } from '@angular/core'; 
 import { Subscription } from 'rxjs';
 import { TodoStorageService } from '../../../../services/todo-storage-service/todo-storage-service.service';
-import { Text, TodoApiService } from '../../../../services/to-do-api-service/to-do-api-service.service';
+import { TASK_STATUSES, TaskStatus,Text, TodoApiService } from '../../../../services/to-do-api-service/to-do-api-service.service';
+
 
 @Component({
   selector: 'app-board',
@@ -12,6 +14,7 @@ export class BoardComponent implements OnInit , OnDestroy{ // Реализуем
 
   // Массив задач, отображаемых на странице
   texts: Text[] = [];
+   statuses = TASK_STATUSES;
 
   private subscription = new Subscription();
 
@@ -37,6 +40,10 @@ export class BoardComponent implements OnInit , OnDestroy{ // Реализуем
 
   loadTodos(): void {
     this.todoService.loadItems().subscribe();
+  }
+
+  getTasksByStatus(status: TaskStatus): Text[] {
+    return this.texts.filter((item) => item.status === status);
   }
 
 }
