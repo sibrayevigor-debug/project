@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { Text } from '../../../../services/to-do-api-service/to-do-api-service.service';
 
+
 @Component({
   selector: 'app-board-component',
   templateUrl: './board-component.component.html',
@@ -8,5 +9,4 @@ import { Text } from '../../../../services/to-do-api-service/to-do-api-service.s
 })
 export class BoardComponentComponent {
   @Input({ required: true }) item!: Text;
-
 }
