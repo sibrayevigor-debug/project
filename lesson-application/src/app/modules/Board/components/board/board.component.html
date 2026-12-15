@@ -1,27 +1,12 @@
 
 <body>
 <div class="todo-container">
-  <h1>Board</h1>
-<div class="board-columns">
-  <!-- Столбец 1: В работе -->
-  <div class="board-column">
-    <h3>Completed</h3>
-    <ng-container *ngFor="let item of texts">
-      <ng-container [ngSwitch]="item.status">
-        <app-board-component *ngSwitchCase="'InProgress'" [item]="item"></app-board-component>
-      </ng-container>
-    </ng-container>
-  </div>
+    <div class="board-column" *ngFor="let status of statuses">
+    <h3>{{ status }}</h3>
 
-  <!-- Столбец 2: Выполнено -->
-  <div class="board-column">
-    <h3>InProgress</h3>
-    <ng-container *ngFor="let item of texts">
-      <ng-container [ngSwitch]="item.status">
-        <app-board-component *ngSwitchCase="'Completed'" [item]="item"></app-board-component>
-      </ng-container>
-    </ng-container>
+    <app-board-component
+      *ngFor="let task of getTasksByStatus(status)"
+      [item]="task">
+    </app-board-component>
   </div>
 </div>
-</div>
-</body>

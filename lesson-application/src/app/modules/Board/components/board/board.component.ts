@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core'; // Добавили OnInit
-import { Text, TodoServiceService } from '../../../../services/todo-service/todo-service.service';
+import { TASK_STATUSES, TaskStatus,Text, TodoServiceService } from '../../../../services/todo-service/todo-service.service';
 
 @Component({
   selector: 'app-board',
@@ -10,6 +10,7 @@ export class BoardComponent implements OnInit { // Реализуем OnInit
 
   // Массив задач, отображаемых на странице
   texts: Text[] = [];
+   statuses = TASK_STATUSES;
 
   constructor(private todoService: TodoServiceService) {}
 
@@ -24,6 +25,10 @@ export class BoardComponent implements OnInit { // Реализуем OnInit
         ...item
       }));
     });
+  }
+
+  getTasksByStatus(status: TaskStatus): Text[] {
+    return this.texts.filter((item) => item.status === status);
   }
 
 }

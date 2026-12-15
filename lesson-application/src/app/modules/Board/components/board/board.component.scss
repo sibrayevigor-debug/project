@@ -8,6 +8,9 @@ body {
 
 /* Белая карточка приложения */
 .todo-container{
+   display: flex;
+   gap: 16px;
+   align-items: stretch;
    width: 450px;
    background-color: #ffffff;
    padding: 30px;
@@ -16,11 +19,14 @@ body {
 }
 
 .board-columns {
+    flex: 1;
     display: flex;
     display: grid;
     grid-template-columns: 1fr 1fr; 
     gap: 40px; 
     align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .board-column {
