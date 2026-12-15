@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core'; // Добавили OnInit
-import { Text, TodoServiceService } from '../../../../services/todo-service/todo-service.service';
+import { Text, TodoApiService } from '../../../../services/to-do-api-service/to-do-api-service.service';
 
 @Component({
   selector: 'app-board',
@@ -11,7 +11,7 @@ export class BoardComponent implements OnInit { // Реализуем OnInit
   // Массив задач, отображаемых на странице
   texts: Text[] = [];
 
-  constructor(private todoService: TodoServiceService) {}
+  constructor(private todoService: TodoApiService) {}
 
   // Вызываем загрузку при инициализации компонента
   ngOnInit(): void {

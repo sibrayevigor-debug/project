@@ -1,6 +1,6 @@
 import { Component, OnInit} from '@angular/core';
 import { Router } from '@angular/router'; 
-import { TaskStatus, TASK_STATUSES, TodoServiceService, Text } from '../../../../services/todo-service/todo-service.service';
+import { TaskStatus, TASK_STATUSES, TodoApiService, Text } from '../../../../services/to-do-api-service/to-do-api-service.service';
 import { ToastService } from '../../../../services/toast-service/toast-service.service';
 import { Item } from '../todo-create-item/todo-create-item.component';
 
@@ -23,7 +23,7 @@ export class ToDoListComponent implements OnInit {
 
   constructor(
     private toastService: ToastService , 
-    private todoService: TodoServiceService,
+    private todoService: TodoApiService,
     private router: Router) {}
 
   // Переход на страницу просмотра конкретной задачи по её id
@@ -66,7 +66,7 @@ export class ToDoListComponent implements OnInit {
   };
 
     this.todoService.addItem(payload).subscribe((createdItem: Text)=>{
-    const addedItem = [...this.texts,{ ...createdItem}];
+    this.texts = [...this.texts,{ ...createdItem}];
     this.toastService.showToast(`Task «${createdItem.name}» add`);
   });
   }

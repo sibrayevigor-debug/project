@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TodoServiceService, Text} from '../../../../services/todo-service/todo-service.service';
+import { TodoApiService, Text} from '../../../../services/to-do-api-service/to-do-api-service.service';
 
 @Component({
   selector: 'app-to-do-item-view',
@@ -12,7 +12,7 @@ export class ToDoItemViewComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private todoService: TodoServiceService
+    private todoService: TodoApiService
   ) {}
 
   ngOnInit(): void {

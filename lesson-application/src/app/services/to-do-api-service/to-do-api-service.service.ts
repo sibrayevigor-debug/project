@@ -20,7 +20,7 @@ export interface Text {
 @Injectable({
   providedIn: 'root'
 })
-export class TodoServiceService {
+export class TodoApiService {
  // Базовый URL Fake API (json-server)
  private readonly apiUrl = 'http://localhost:3000/task';
 
@@ -47,13 +47,13 @@ export class TodoServiceService {
   }
 
   // PUT: полное обновление задачи
-  updateItem(item: Text): Observable<Text[]> {
-    return this.http.put<Text[]>(`${this.apiUrl}/${item.id}`, item);
+  updateItem(item: Text): Observable<Text> {
+    return this.http.put<Text>(`${this.apiUrl}/${item.id}`, item);
   }
 
   // PATCH: обновление только статуса
-  updateItemStatus(id: string, status: TaskStatus): Observable<Text[]> {
-    return this.http.patch<Text[]>(`${this.apiUrl}/${id}`, { status });
+  updateItemStatus(id: string, status: TaskStatus): Observable<Text> {
+    return this.http.patch<Text>(`${this.apiUrl}/${id}`, { status });
   }
 
   // DELETE: удаление задачи

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { Text } from '../../../../services/todo-service/todo-service.service';
+import { Text } from '../../../../services/to-do-api-service/to-do-api-service.service';
 
 @Component({
   selector: 'app-board-component',
