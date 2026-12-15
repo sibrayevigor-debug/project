@@ -25,8 +25,10 @@ export class ToDoListComponent implements OnInit, OnDestroy {
    // Массив задач, отображаемых на странице
   texts: Text[] = [];
 
+  // Подписка для предотвращения утечек памяти при закрытии компонента
   private subscription = new Subscription();
 
+  // Ссылка на активный интервал для остановки таймера при закрытии компонента
   private intervalId?: ReturnType<typeof setInterval>;
 
   constructor(

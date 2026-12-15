@@ -5,8 +5,9 @@ import { BehaviorSubject, Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ToastService {
+   // Источник данных для реактивного управления списком уведомлений
    private toastsSubject = new BehaviorSubject<string[]>([]);
-
+   // Поток уведомлений только для чтения в компонентах
    public readonly toasts$: Observable<string[]> = this.toastsSubject.asObservable();
 
   //Публичный геттер для получения текущего снимка массива
@@ -18,8 +19,6 @@ export class ToastService {
   public set toasts(value: string[]) {
       this.toastsSubject.next(value);
     }
-
-
 
   // Показать уведомление; по умолчанию исчезает через 5 секунд
    showToast(message: string, duration:number =5000){
