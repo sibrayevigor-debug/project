@@ -27,6 +27,8 @@ export class ToDoListComponent implements OnInit, OnDestroy {
 
   private subscription = new Subscription();
 
+  private intervalId?: ReturnType<typeof setInterval>;
+
   constructor(
     private toastService: ToastService , 
     private todoService: TodoStorageService,
@@ -121,7 +123,7 @@ export class ToDoListComponent implements OnInit, OnDestroy {
 
     // Через 500 мс снимаем флаг isLoading у всех задач
     // (имитация окончания «загрузки» — убирает спиннеры)
-  setInterval(() => {
+  this.intervalId = setInterval(() => {
     this.texts.forEach((text) => {
       text.isLoading = false;
     });
@@ -130,6 +132,7 @@ export class ToDoListComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
+    if (this.intervalId)  clearInterval(this.intervalId);
   }
 
   // Геттер возвращает отфильтрованный список: если фильтр null — все задачи,
