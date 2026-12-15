@@ -73,16 +73,14 @@ export class TodoStorageService {
   }
 
    // Удалить задачу
-  deleteItem(id: string): Observable<void> {
-  return this.todoApi.deleteItem(id).pipe(
-    tap(() =>{
-      this.tasks = this.tasks.filter((item) =>
-          item.id !== Number(id)
+   deleteItem(id: string | number): Observable<void> {
+    return this.todoApi.deleteItem(String(id)).pipe(
+      tap(() => {
+        this.tasks = this.tasks.filter(
+          (item) => String(item.id) !== String(id)
         );
-    })
-  )
+      })
+    );
   }
-
-
 }
 
