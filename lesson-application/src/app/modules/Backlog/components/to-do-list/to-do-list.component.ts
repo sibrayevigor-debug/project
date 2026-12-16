@@ -16,13 +16,13 @@ import { Item } from '../todo-create-item/todo-create-item.component';
 
 export class ToDoListComponent implements OnInit, OnDestroy {
   
-    // Текущий фильтр по статусу (null — показать все задачи)
+  // Текущий фильтр по статусу (null — показать все задачи)
   filterStatus: TaskStatus | null = null;
 
-    // Список доступных статусов (берётся из константы сервиса)
+  // Список доступных статусов (берётся из константы сервиса)
   statuses = TASK_STATUSES;
 
-   // Массив задач, отображаемых на странице
+  // Массив задач, отображаемых на странице
   texts: Text[] = [];
 
   // Подписка для предотвращения утечек памяти при закрытии компонента

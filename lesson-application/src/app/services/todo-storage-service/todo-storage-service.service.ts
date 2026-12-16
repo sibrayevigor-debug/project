@@ -22,7 +22,7 @@ export class TodoStorageService {
     return this.tasksSubject.getValue();
   }
 
-  //Публичный геттер для получения текущего снимка массива
+  //Публичный cеттер для обновление текущего снимка массива
   public set tasks(value: Text[]) {
     this.tasksSubject.next(value);
   }

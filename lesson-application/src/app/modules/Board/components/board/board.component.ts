@@ -1,9 +1,7 @@
-
 import { Component, OnInit } from '@angular/core'; 
-import { Subscription, Observable, map } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { TodoStorageService} from '../../../../services/todo-storage-service/todo-storage-service.service';
-import { TASK_STATUSES,  TaskStatus,Text} from '../../../../services/to-do-api-service/to-do-api-service.service';
-
+import { TASK_STATUSES,  TaskStatus, Text} from '../../../../services/to-do-api-service/to-do-api-service.service';
 
 @Component({
   selector: 'app-board',
