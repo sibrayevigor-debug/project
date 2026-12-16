@@ -24,8 +24,8 @@ export class ToDoListItemComponent implements OnInit{
   statusItem = false;  // состояние чекбокса статуса
   
 
-  Deleted_tooltip ="Delet todo";
-  Edit_tooltip ="Save todo";
+  Deleted_tooltip = $localize`:@@tooltipDeleteTodo:Delete todo`;
+  Edit_tooltip = $localize`:@@tooltipSaveTodo:Save todo`;
 
 
   // Включение режима редактирования (по двойному клику по названию)

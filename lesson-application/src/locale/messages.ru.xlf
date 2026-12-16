@@ -2,12 +2,28 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en-US" datatype="plaintext" original="ng2.template">
     <body>
+        <trans-unit id="tooltipBacklog" datatype="html">
+         <source>go to the Backlog</source>
+         <target>Перейти к задачам</target>
+         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">490</context>
+         </context-group>
+       </trans-unit>
        <trans-unit id="buttonBacklog" datatype="html">
-        <source> Список </source>
+        <source> Backlog </source>
         <target>Задачи</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.component.html</context>
           <context context-type="linenumber">492,494</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tooltipBoard" datatype="html">
+        <source>go to the Board</source>
+        <target>Перейти к борту</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">500</context>
         </context-group>
       </trans-unit>
       <trans-unit id="buttonBoard" datatype="html">
@@ -50,6 +66,22 @@
           <context context-type="linenumber">48,50</context>
         </context-group>
       </trans-unit>
+       <trans-unit id="tooltipDeleteTodo" datatype="html">
+        <source>Delete todo</source>
+        <target> Удалить задачу</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list-item-component/to-do-list-item-component.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tooltipSaveTodo" datatype="html">
+        <source>Save todo</source>
+        <target> Сохранить задачи </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list-item-component/to-do-list-item-component.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="headingBaclog" datatype="html">
         <source>Todo List</source>
         <target> Список задач </target>
@@ -88,6 +120,14 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/modules/Backlog/components/todo-create-item/todo-create-item.component.html</context>
           <context context-type="linenumber">30,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tooltipAddTodo" datatype="html">
+        <source>Add todo</source>
+        <target> Добавить задачу </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/todo-create-item/todo-create-item.component.ts</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
     </body>

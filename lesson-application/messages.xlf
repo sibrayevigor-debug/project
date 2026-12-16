@@ -2,18 +2,32 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en-US" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="tooltipBacklog" datatype="html">
+        <source>go to the Backlog</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">490</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="buttonBacklog" datatype="html">
         <source> Backlog </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.component.html</context>
-          <context context-type="linenumber">492,494</context>
+          <context context-type="linenumber">493,495</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tooltipBoard" datatype="html">
+        <source>go to the Board</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">500</context>
         </context-group>
       </trans-unit>
       <trans-unit id="buttonBoard" datatype="html">
         <source> Board </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.component.html</context>
-          <context context-type="linenumber">501,503</context>
+          <context context-type="linenumber">503,505</context>
         </context-group>
       </trans-unit>
       <trans-unit id="headingDetails" datatype="html">
@@ -52,6 +66,20 @@
           <context context-type="linenumber">48,50</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="tooltipDeleteTodo" datatype="html">
+        <source>Delete todo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list-item-component/to-do-list-item-component.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tooltipSaveTodo" datatype="html">
+        <source>Save todo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list-item-component/to-do-list-item-component.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="headingBaclog" datatype="html">
         <source>Todo List</source>
         <context-group purpose="location">
@@ -85,6 +113,13 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/modules/Backlog/components/todo-create-item/todo-create-item.component.html</context>
           <context context-type="linenumber">30,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tooltipAddTodo" datatype="html">
+        <source>Add todo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/todo-create-item/todo-create-item.component.ts</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
     </body>
