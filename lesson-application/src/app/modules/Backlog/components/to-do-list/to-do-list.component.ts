@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy} from '@angular/core';
 import { Router } from '@angular/router'; 
-import { Subscription } from 'rxjs';
+import { Subscription , BehaviorSubject, map, Observable, combineLatest} from 'rxjs';
 import { TaskStatus, TASK_STATUSES, Text } from '../../../../services/to-do-api-service/to-do-api-service.service';
 import { ToastService } from '../../../../services/toast-service/toast-service.service';
 import { TodoStorageService } from '../../../../services/todo-storage-service/todo-storage-service.service';
@@ -30,6 +30,18 @@ export class ToDoListComponent implements OnInit, OnDestroy {
 
   // Ссылка на активный интервал для остановки таймера при закрытии компонента
   private intervalId?: ReturnType<typeof setInterval>;
+
+//Поток текущего значения фильтра 
+private filterStatusSubject = new BehaviorSubject<TaskStatus | null>(null);
+filterStatus$ = this.filterStatusSubject.asObservable();
+
+filteredTasks$: Observable<Text[]> = combineLatest([
+    this.todoService.tasks$,
+    this.filterStatus$
+  ]).pipe(
+    map(([tasks, status]) => 
+      status ? tasks.filter(task => task.status === status) : tasks)
+  );
 
   constructor(
     private toastService: ToastService , 
@@ -110,7 +122,7 @@ export class ToDoListComponent implements OnInit, OnDestroy {
 
    // Обработчик смены фильтра (вызывается из <select>)
   onStatusFilterChange(status: TaskStatus | null): void {
-    this.filterStatus = status;
+    this.filterStatusSubject.next(status);
   }
 
   ngOnInit(): void {
