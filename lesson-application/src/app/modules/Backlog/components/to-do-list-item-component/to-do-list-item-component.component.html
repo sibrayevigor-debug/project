@@ -14,7 +14,7 @@
 
     <!-- Первый <li>: статус + чекбокс -->
     <li>
-      {{ item.status }}
+      <span i18n="@@itemStatus">{item.status, select, InProgress {In Progress} Completed {Completed}}</span>
       <input type="checkbox" 
              [(ngModel)]="statusItem" 
              (ngModelChange)="onStatus()"
@@ -30,7 +30,8 @@
           [Disable_active]="!editItem" 
           [Some_expnation]="Edit_tooltip"
           (click)="onEdit(); $event.stopPropagation()"
-          class="button--saw">
+          class="button--saw"
+          i18n="@@buttonSave">
           Save 
         </app-button-component>
       </ng-container>
@@ -43,7 +44,8 @@
         <app-button-component 
           [Some_expnation]="Deleted_tooltip"
           (click)="onRemove($event)" 
-          class="button--delete">
+          class="button--delete"
+          i18n="@@buttonDelete">
           Delete
         </app-button-component>
       </ng-template>

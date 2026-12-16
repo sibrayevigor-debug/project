@@ -1,13 +1,13 @@
 
 <body>
 <div class="todo-container">
-  <h1>Todo List</h1>
+  <h1 i18n="@@headingBaclog">Todo List</h1>
 
 <!-- Фильтр по статусу задачи -->
   <select [(ngModel)]="filterStatus">
-    <option [ngValue]="null">All</option>
+    <option [ngValue]="null" i18n="@@filterStatusAll">All</option>
     <option *ngFor="let status of statuses" [ngValue]="status">
-      {{ status }}
+       <span i18n="@@itemStatus">{status, select, InProgress {In Progress} Completed {Completed}}</span>
     </option>
   </select>
 

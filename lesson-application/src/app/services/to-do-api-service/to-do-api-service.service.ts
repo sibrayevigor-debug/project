@@ -7,6 +7,7 @@ import { catchError} from 'rxjs/operators';
 export const TASK_STATUSES = ['InProgress', 'Completed'] as const;
 export type TaskStatus = (typeof TASK_STATUSES)[number];
 
+
 // Модель задачи
 export interface Text {
   id: number;

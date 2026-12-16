@@ -3,7 +3,7 @@
 
      <!-- Поле ввода названия -->
     <mat-form-field appearance="outline" class="Add_form">
-      <mat-label>Add your new todo</mat-label>
+      <mat-label i18n="@@matAddTodo">Add your new todo</mat-label>
       <input 
         matInput 
         name="Add_todo"
@@ -12,7 +12,7 @@
 
     <!-- Поле ввода описания (textarea) -->
     <mat-form-field appearance="outline" class="Add_form">
-      <mat-label>Description</mat-label>
+      <mat-label i18n="@@matDescription">Description</mat-label>
       <textarea 
       matInput 
         name="Add_description"
@@ -26,7 +26,8 @@
     <app-button-component 
     class= "button--add"
     [Some_expnation] ="tooltip"  
-    [Disable_active]="!newName">
+    [Disable_active]="!newName"
+    i18n="@@buttonAdd">
      Add task
     </app-button-component>
   </form>
