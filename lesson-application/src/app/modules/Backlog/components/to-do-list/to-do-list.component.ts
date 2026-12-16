@@ -66,7 +66,7 @@ filteredTasks$: Observable<Text[]> = combineLatest([
 
       const deletedTitle = itemToDelete.name;
       this.todoService.deleteItem(stringId).subscribe(() => {
-      this.toastService.showToast(`Task «${deletedTitle}» deleted`);
+      this.toastService.showToast($localize`:@@toastTaskDeleted:Task «${deletedTitle}:taskName:» deleted`);
       });
   }
 
@@ -83,7 +83,7 @@ filteredTasks$: Observable<Text[]> = combineLatest([
   };
 
     this.todoService.addItem(payload).subscribe((createdItem: Text)=>{
-    this.toastService.showToast(`Task «${createdItem.name}» add`);
+    this.toastService.showToast($localize`:@@toastTaskAdd:Task «${createdItem.name}:taskName:» add`);
   });
   }
 
@@ -100,7 +100,7 @@ filteredTasks$: Observable<Text[]> = combineLatest([
     };
 
     this.todoService.updateItem(updatedItem).subscribe(()=>{
-      this.toastService.showToast(`Task «${editTitle}» change to «${data.editItem}»`);});
+      this.toastService.showToast($localize`:@@toastTaskEdit:Task «${editTitle}:taskName:» change to «${data.editItem}»`);});
   }
 
  // Изменение статуса задачи (PUT)
@@ -116,8 +116,15 @@ filteredTasks$: Observable<Text[]> = combineLatest([
     status: newStatus
     };
 
+    // Переводимое название статуса специально для уведомления
+  const statusLabel = newStatus === 'Completed'
+    ? $localize`:@@statusCompleted:Completed`
+    : $localize`:@@statusInProgress:In Progress`;
+
+
     this.todoService.updateItem(updatedItem).subscribe(()=>{
-      this.toastService.showToast(`Task «${item.name}» change to «${newStatus}»`);});
+      this.toastService.showToast($localize`:@@toastTaskStatus:Task «${item.name}» change to «${statusLabel}»`);});
+      
   }
 
    // Обработчик смены фильтра (вызывается из <select>)

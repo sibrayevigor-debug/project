@@ -94,6 +94,48 @@
           <context context-type="linenumber">8</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="toastTaskDeleted" datatype="html">
+        <source>Task «<x id="taskName" equiv-text="deletedTitle"/>» deleted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="toastTaskAdd" datatype="html">
+        <source>Task «<x id="taskName" equiv-text="createdItem.name"/>» add</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="toastTaskEdit" datatype="html">
+        <source>Task «<x id="taskName" equiv-text="editTitle"/>» change to «<x id="PH_1" equiv-text="data.editItem"/>»</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="statusCompleted" datatype="html">
+        <source>Completed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">121</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="statusInProgress" datatype="html">
+        <source>In Progress</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="toastTaskStatus" datatype="html">
+        <source>Task «<x id="PH" equiv-text="item.name"/>» change to «<x id="PH_1" equiv-text="statusLabel"/>»</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="matAddTodo" datatype="html">
         <source>Add your new todo</source>
         <context-group purpose="location">

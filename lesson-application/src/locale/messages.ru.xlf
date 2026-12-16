@@ -2,15 +2,15 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en-US" datatype="plaintext" original="ng2.template">
     <body>
-        <trans-unit id="tooltipBacklog" datatype="html">
-         <source>go to the Backlog</source>
-         <target>Перейти к задачам</target>
-         <context-group purpose="location">
+      <trans-unit id="tooltipBacklog" datatype="html">
+        <source>go to the Backlog</source>
+        <target>Перейти к задачам</target>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.component.html</context>
           <context context-type="linenumber">490</context>
-         </context-group>
-       </trans-unit>
-       <trans-unit id="buttonBacklog" datatype="html">
+        </context-group>
+      </trans-unit>
+      <trans-unit id="buttonBacklog" datatype="html">
         <source> Backlog </source>
         <target>Задачи</target>
         <context-group purpose="location">
@@ -42,7 +42,7 @@
           <context context-type="linenumber">3</context>
         </context-group>
       </trans-unit>
-        <trans-unit id="itemStatus" datatype="html">
+      <trans-unit id="itemStatus" datatype="html">
         <source>{VAR_SELECT, select, InProgress {In Progress} Completed {Completed}}</source>
         <target>{VAR_SELECT, select, InProgress {В работе} Completed {Выполнено}}</target>
         <context-group purpose="location">
@@ -66,9 +66,9 @@
           <context context-type="linenumber">48,50</context>
         </context-group>
       </trans-unit>
-       <trans-unit id="tooltipDeleteTodo" datatype="html">
+      <trans-unit id="tooltipDeleteTodo" datatype="html">
         <source>Delete todo</source>
-        <target> Удалить задачу</target>
+        <target> Удалить задачу </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list-item-component/to-do-list-item-component.component.ts</context>
           <context context-type="linenumber">27</context>
@@ -76,7 +76,7 @@
       </trans-unit>
       <trans-unit id="tooltipSaveTodo" datatype="html">
         <source>Save todo</source>
-        <target> Сохранить задачи </target>
+        <target> Сохранить задачу </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list-item-component/to-do-list-item-component.component.ts</context>
           <context context-type="linenumber">28</context>
@@ -96,6 +96,54 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.html</context>
           <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="toastTaskDeleted" datatype="html">
+        <source>Task «<x id="taskName" equiv-text="deletedTitle"/>» deleted</source>
+        <target> Задача «<x id="taskName" equiv-text="deletedTitle"/>» удалена </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="toastTaskAdd" datatype="html">
+        <source> Task «<x id="taskName" equiv-text="createdItem.name"/>» Add</source>
+        <target> Задача «<x id="taskName" equiv-text="createdItem.name"/>» добавлена </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="toastTaskEdit" datatype="html">
+        <source>Task «<x id="taskName" equiv-text="editTitle"/>» change to «<x id="PH_1" equiv-text="data.editItem"/>»</source>
+        <target> Задача «<x id="taskName" equiv-text="editTitle"/>» изменена на «<x id="PH_1" equiv-text="data.editItem"/>» </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">103</context>
+      </context-group>
+      </trans-unit>
+      <trans-unit id="statusCompleted" datatype="html">
+        <source>Completed</source>
+        <target>Выполнено</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">121</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="statusInProgress" datatype="html">
+        <source>In Progress</source>
+        <target>В работе</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="toastTaskStatus" datatype="html">
+        <source>Task «<x id="PH" equiv-text="item.name"/>» change the status to «<x id="PH_1" equiv-text="newStatus"/>»</source>
+        <target> Задача «<x id="PH" equiv-text="item.name"/>» изменила статус на «<x id="PH_1" equiv-text="newStatus"/>» </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">120</context>
         </context-group>
       </trans-unit>
       <trans-unit id="matAddTodo" datatype="html">
