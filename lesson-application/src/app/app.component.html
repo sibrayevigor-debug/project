@@ -480,7 +480,14 @@
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * End of Placeholder * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<header class="app-header">
+  <div class="logo" i18n="@@appTitle">Task Manager</div>
 
+  <div class="lang-switcher">
+  <a href="/en-US/" [class.active]="currentLocale === 'en-US'">EN</a>
+  <a href="/ru/" [class.active]="currentLocale === 'ru'">RU</a>
+</div>
+</header>
 
 <div class="layout-wrapper">
   <nav class="nav-menu">
