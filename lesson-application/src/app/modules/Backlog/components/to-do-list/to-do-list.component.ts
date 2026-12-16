@@ -109,7 +109,7 @@ filteredTasks$: Observable<Text[]> = combineLatest([
      const item = this.texts.find(item => String(item.id) === stringId);
      if (!item) return
       
-     // true из чекбокса → Completed, иначе InProgress
+     // true из чекбокса  Completed, иначе InProgress
      const newStatus: TaskStatus = data.statusItem === true ? 'Completed' : 'InProgress';
      const updatedItem = {
     ...item,

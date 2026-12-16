@@ -39,26 +39,51 @@ export class TodoApiService {
 
   // GET: одна задача по id
   getItemById(id: string | number): Observable<Text> {
-  return this.http.get<Text>(`${this.apiUrl}/${id}`);
+  return this.http.get<Text>(`${this.apiUrl}/${id}`).pipe(
+      catchError((err) => {
+        console.error('Ошибка загрузки задач:', err);
+        return throwError(()=>err);
+      })
+    );
   } 
 
    // POST: создание новой задачи (id назначается сервером)
   addItem(item: Omit<Text, 'id'>): Observable<Text> {
-    return this.http.post<Text>(this.apiUrl, item);
+    return this.http.post<Text>(this.apiUrl, item).pipe(
+      catchError((err) => {
+        console.error('Ошибка загрузки задач:', err);
+        return throwError(()=>err);
+      })
+    );
   }
 
   // PUT: полное обновление задачи
   updateItem(item: Text): Observable<Text> {
-    return this.http.put<Text>(`${this.apiUrl}/${item.id}`, item);
+    return this.http.put<Text>(`${this.apiUrl}/${item.id}`, item).pipe(
+      catchError((err) => {
+        console.error('Ошибка загрузки задач:', err);
+        return throwError(()=>err);
+      })
+    );
   }
 
   // PATCH: обновление только статуса
   updateItemStatus(id: string, status: TaskStatus): Observable<Text> {
-    return this.http.patch<Text>(`${this.apiUrl}/${id}`, { status });
+    return this.http.patch<Text>(`${this.apiUrl}/${id}`, { status }).pipe(
+      catchError((err) => {
+        console.error('Ошибка загрузки задач:', err);
+        return throwError(()=>err);
+      })
+    );
   }
 
   // DELETE: удаление задачи
   deleteItem(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe(
+      catchError((err) => {
+        console.error('Ошибка загрузки задач:', err);
+        return throwError(()=>err);
+      })
+    );
   }
 }

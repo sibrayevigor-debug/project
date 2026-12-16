@@ -483,6 +483,7 @@
 <header class="app-header">
   <div class="logo" i18n="@@translateTittle">language</div>
 
+   <!-- Ссылки для перехода между языковыми сборками (en-US и ru) -->
   <div class="lang-switcher">
   <a href="/en-US/" [class.active]="currentLocale === 'en-US'">EN</a>
   <a href="/ru/" [class.active]="currentLocale === 'ru'">RU</a>
@@ -491,6 +492,8 @@
 
 <div class="layout-wrapper">
   <nav class="nav-menu">
+
+     <!-- Кнопка перехода в список задач (Backlog) -->
     <app-button-component 
       routerLink="/tasks" 
       routerLinkActive="active"
@@ -501,6 +504,7 @@
       Backlog
     </app-button-component>
 
+    <!-- Кнопка перехода на канбан-доску (Board) -->
     <app-button-component 
       routerLink="/board" 
       routerLinkActive="active"

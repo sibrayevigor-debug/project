@@ -23,7 +23,7 @@ export class TodoCreateItemComponent {
   tooltip =$localize`:@@tooltipAddTodo:Add todo`;     // текст тултипа на кнопке
 
   // Отправляет данные формы родителю
-  onBroadcast(newName: string, newDescription: string): void{
+  onBroadcast(): void{
     const newItem: Item =
     {
        name: this.newName,
