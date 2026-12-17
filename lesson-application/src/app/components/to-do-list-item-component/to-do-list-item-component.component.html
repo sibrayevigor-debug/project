@@ -12,6 +12,7 @@
       [routerLink]="['/tasks', item.id]" 
       routerLinkActive="selected">
 
+<<<<<<< HEAD
     <!-- Первый <li>: статус + чекбокс -->
     <li>
       {{ item.status }}
@@ -20,6 +21,23 @@
              (ngModelChange)="onStatus()"
              (click)="$event.stopPropagation()">
     </li> 
+=======
+     <ng-container *ngIf="Edit_mode; else viewMode">
+      <input 
+        [formControl]="editControl" 
+        (click)="$event.stopPropagation()"
+        (keyup.enter)="onEdit()" />
+      
+      <app-button-component
+        [Disable_active]="editControl.invalid" 
+        title="Save" 
+        [Some_expnation]="Edit_tooltip"
+        (click)="onEdit()"
+        class="button--saw">
+        Save 
+      </app-button-component>
+    </ng-container>
+>>>>>>> Работа-с-формами-ДЗ
 
     <!-- Второй <li>: либо редактирование, либо просмотр -->
     <li>

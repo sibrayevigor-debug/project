@@ -9,10 +9,14 @@ import { Item } from '../todo-create-item/todo-create-item.component';
   templateUrl: './to-do-list.component.html',
   styleUrls: ['./to-do-list.component.scss']
 })
+<<<<<<< HEAD
 
 export class ToDoListComponent implements OnInit {
   
     // Текущий фильтр по статусу (null — показать все задачи)
+=======
+export class ToDoListComponent implements OnInit {
+>>>>>>> Работа-с-формами-ДЗ
   filterStatus: TaskStatus | null = null;
 
     // Список доступных статусов (берётся из константы сервиса)
@@ -22,6 +26,7 @@ export class ToDoListComponent implements OnInit {
   texts: Text[] = [];
 
   constructor(
+<<<<<<< HEAD
     private toastService: ToastService , 
     private todoService: TodoServiceService,
     private router: Router) {}
@@ -30,8 +35,13 @@ export class ToDoListComponent implements OnInit {
   Add_selectedItemId(id: number): void {
   this.router.navigate(['/tasks', id]);
   }
+=======
+    private toastService: ToastService,
+    private todoService: TodoServiceService
+  ) {}
+>>>>>>> Работа-с-формами-ДЗ
 
-    // Загрузка задач из Fake API (GET)
+  // Загрузка задач из Fake API (GET)
   loadTodos(): void {
     this.todoService.getItems().subscribe((items) => {
       this.texts = items.map((item) => ({
@@ -40,19 +50,20 @@ export class ToDoListComponent implements OnInit {
     });
   }
 
-// Удаление (DELETE)
+  // Удаление (DELETE)
   onDelete(id: string | number): void {
     const stringId = String(id);
     const index = this.texts.findIndex(item => item.id === id);
-    if (index === -1) return
+    if (index === -1) return;
 
-      const deletedTitle = this.texts[index].name;
-      this.todoService.deleteItem(stringId).subscribe(() => {
-      this.texts.splice(index, 1); 
+    const deletedTitle = this.texts[index].name;
+    this.todoService.deleteItem(stringId).subscribe(() => {
+      this.texts.splice(index, 1);
       this.toastService.showToast(`Task «${deletedTitle}» deleted`);
-      });
+    });
   }
 
+<<<<<<< HEAD
  // Добавление (POST)
   onAdd(newItem:Item ): void {
     // Генерируем новый id как максимум существующих + 1
@@ -100,11 +111,63 @@ export class ToDoListComponent implements OnInit {
      const updatedItem = {
     ...item,
     status: newStatus
+=======
+  // Добавление (POST)
+  onAdd(newItem: Item): void {
+    const newId: number = Math.max(0, ...this.texts.map(item => Number(item.id))) + 1;
+    const payload = {
+      id: String(newId), // В json-server v1+ id должен быть строкой
+      name: newItem.name,
+      isLoading: false,
+      description: newItem.description,
+      selectedItemId: null,
+      status: 'InProgress' as TaskStatus
     };
 
-    this.todoService.updateItem(updatedItem).subscribe(()=>{
+    this.todoService.addItem(payload).subscribe((createdItem) => {
+      const addedItem = { ...createdItem, isLoading: true };
+      this.texts.push(addedItem);
+      this.toastService.showToast(`Task «${createdItem.name}» add`);
+    });
+  }
+
+  // Редактирование названия (PUT / PATCH)
+  onEdit(data: { editItem: string; id: string | number }): void {
+    const stringId = String(data.id);
+    const item = this.texts.find(item => String(item.id) === stringId);
+    if (!item) return;
+
+    const editTitle = item.name;
+    const updatedItem = {
+      ...item,
+      name: data.editItem,
+      isLoading: false, // оставляем поле, чтобы соответствовать типу Text
+    };
+
+    this.todoService.updateItem(updatedItem).subscribe(() => {
+      item.name = data.editItem;
+      this.toastService.showToast(`Task «${editTitle}» change to «${data.editItem}»`);
+    });
+  }
+
+  // Изменение статуса (PUT / PATCH)
+  onStatus(data: { statusItem: boolean; id: string | number }): void {
+    const stringId = String(data.id);
+    const item = this.texts.find(item => String(item.id) === stringId);
+    if (!item) return;
+
+    const newStatus: TaskStatus = data.statusItem === true ? 'Completed' : 'InProgress';
+    const updatedItem = {
+      ...item,
+      status: newStatus,
+      isLoading: false, // оставляем поле, чтобы соответствовать типу Text
+>>>>>>> Работа-с-формами-ДЗ
+    };
+
+    this.todoService.updateItem(updatedItem).subscribe(() => {
       item.status = newStatus;
-      this.toastService.showToast(`Task «${item.name}» change to «${item.status}»`);});
+      this.toastService.showToast(`Task «${item.name}» change to «${item.status}»`);
+    });
   }
 
    // Обработчик смены фильтра (вызывается из <select>)
@@ -113,6 +176,7 @@ export class ToDoListComponent implements OnInit {
   }
 
   ngOnInit(): void {
+<<<<<<< HEAD
     // Первичная загрузка задач при инициализации компонента
   this.todoService.getItems().subscribe((items) => {
     this.texts = items.map((item) => ({
@@ -125,8 +189,20 @@ export class ToDoListComponent implements OnInit {
   setInterval(() => {
     this.texts.forEach((text) => {
       text.isLoading = false;
+=======
+    this.todoService.getItems().subscribe((items) => {
+      this.texts = items.map((item) => ({
+        ...item,
+        isLoading: true,
+      }));
+>>>>>>> Работа-с-формами-ДЗ
     });
-  }, 500);
+
+    setInterval(() => {
+      this.texts.forEach((text) => {
+        text.isLoading = false;
+      });
+    }, 500);
   }
 
   // Геттер возвращает отфильтрованный список: если фильтр null — все задачи,
