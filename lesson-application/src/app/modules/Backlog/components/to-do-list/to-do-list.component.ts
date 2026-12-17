@@ -61,20 +61,12 @@ filteredTasks$: Observable<Text[]> = combineLatest([
   // Удаление (DELETE)
   onDelete(id: string | number): void {
     const stringId = String(id);
-<<<<<<< HEAD
-    const itemToDelete = this.texts.find((item) => String(item.id) === stringId);
-    if (!itemToDelete) return
+ const itemToDelete = this.texts.find((item) => String(item.id) === stringId);
+    if (!itemToDelete) return;
 
-      const deletedTitle = itemToDelete.name;
-      this.todoService.deleteItem(stringId).subscribe(() => {
-=======
-    const index = this.texts.findIndex(item => item.id === id);
-    if (index === -1) return;
-
-    const deletedTitle = this.texts[index].name;
+    const deletedTitle = itemToDelete.name;
     this.todoService.deleteItem(stringId).subscribe(() => {
-      this.texts.splice(index, 1);
->>>>>>> Observables-и-основы-потокового-программирования-Часть-2--Операторы-ДЗ
+      this.texts = this.texts.filter((item) => String(item.id) !== stringId);
       this.toastService.showToast(`Task «${deletedTitle}» deleted`);
     });
   }
