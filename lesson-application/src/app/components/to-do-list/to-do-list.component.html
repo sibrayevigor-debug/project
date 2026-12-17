@@ -4,24 +4,24 @@
 <div class="todo-container">
   <h1>Todo List</h1>
 
-    <ul>
-      <app-to-do-list-item-component 
-        *ngFor="let text of texts"
-        [item]="text"
-        (delete)="onDelete($event)"
-        (edit)="onEdit($event)">
-      </app-to-do-list-item-component>
-    </ul>
-  <form form class="vertical-form"  (ngSubmit)="onAdd()">
-    <mat-form-field appearance="outline" class="Add_form">
-    <mat-label>Add your new todo</mat-label>
-    <input 
-      matInput 
-      [formControl]="taskControl"
-      name="Add_todo" >
-  </mat-form-field>
+  <ul>
+    <app-to-do-list-item-component 
+      *ngFor="let text of texts"
+      [item]="text"
+      (delete)="onDelete($event)"
+      (edit)="onEdit($event)">
+    </app-to-do-list-item-component>
+  </ul>
 
-    <!-- Второе поле: TextArea в отдельном mat-form-field -->
+  <form class="vertical-form" [formGroup]="todoForm" (ngSubmit)="onAdd()">
+    <mat-form-field appearance="outline" class="Add_form">
+      <mat-label>Add your new todo</mat-label>
+      <input 
+        matInput 
+        formControlName="task"
+        name="Add_todo">
+    </mat-form-field>
+
     <mat-form-field appearance="outline" class="Add_form">
       <mat-label>Description</mat-label>
       <textarea 
@@ -29,16 +29,16 @@
         name="Add_description"
         placeholder="Многострочный текст"
         rows="3"
-        [formControl]="descriptionControl">
+        formControlName="description">
       </textarea>
     </mat-form-field>
 
-    
     <app-button-component 
-    class= "button--add"
-    [title]="Add_title" 
-    [Some_expnation] ="tooltip"  
-    [Disable_active]="taskControl.invalid"></app-button-component>
+      class="button--add"
+      [title]="Add_title" 
+      [Some_expnation]="tooltip"  
+      [Disable_active]="todoForm.invalid">
+    </app-button-component>
   </form>
 </div>
 

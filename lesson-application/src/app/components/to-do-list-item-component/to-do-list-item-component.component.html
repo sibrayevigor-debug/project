@@ -18,9 +18,9 @@
 
 
      <ng-container *ngIf="Edit_mode; else viewMode">
-     <input [(ngModel)]="editItem" />
+     <input [formControl]="editControl" />
       <app-button-component
-      [Disable_active]="!editItem" 
+      [Disable_active]="editControl.invalid" 
       [title]="Edit_title" 
       [Some_expnation] ="Edit_tooltip"
       (click)="onEdit()"

@@ -15,7 +15,7 @@ import { ToastsComponent } from './components/toasts-component/toasts-component.
     BrowserModule,
     ToDoListComponent,
     SharedModule,
-    ToastsComponent
+    ToastsComponent,
   ],
   providers: [],
   bootstrap: [AppComponent]

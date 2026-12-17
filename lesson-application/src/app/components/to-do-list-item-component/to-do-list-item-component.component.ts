@@ -1,7 +1,7 @@
 
 
 import { Component, Input, Output, EventEmitter,  OnInit} from '@angular/core';
-import { FormsModule ,FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormsModule ,FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgIf} from '@angular/common';
 import { Text } from '../../services/todo-service/todo-service.service'
 import { ButtonComponent } from '../../modules/shared/components/button-component/button-component.component';
@@ -27,8 +27,9 @@ export class ToDoListItemComponentComponent {
   @Output() edit = new EventEmitter<{ editItem: string; id: number }>();
 
   Edit_mode = false;
-  editItem ='';
-  taskControl = new FormControl('', { nonNullable: true });
+  editControl = new FormControl('', {
+        nonNullable: true,
+        validators: [Validators.required]})
 
   Deleted_title ="Delete";
   Deleted_tooltip ="Delet todo";
@@ -46,7 +47,7 @@ export class ToDoListItemComponentComponent {
 }
 
   ngOnInit(): void {
-     this.taskControl.setValue(this.item.text);
+     this.editControl.setValue(this.item.text);
    }
   
 
@@ -61,7 +62,14 @@ export class ToDoListItemComponentComponent {
 
   }
   onEdit(): void {
-    this.edit.emit({editItem: this.editItem,id: this.item.id });
+    const updatedText = this.editControl.value.trim();
+    if (this.editControl.invalid || !updatedText) {
+      return;
+    }
+
+    // Передаём значение из editControl.value и выключаем режим редактирования
+    this.edit.emit({ editItem: updatedText, id: this.item.id });
+    this.Edit_mode = false;
   }
 
   get isLoading(): boolean {

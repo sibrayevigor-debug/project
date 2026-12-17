@@ -1,12 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgFor } from '@angular/common';
 import { ToDoListItemComponentComponent } from '../to-do-list-item-component/to-do-list-item-component.component';
 import { ButtonComponent } from '../../modules/shared/components/button-component/button-component.component';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-// Проверьте, что интерфейс Text экспортируется из todo-service.service
-import { TEXT, Text } from '../../services/todo-service/todo-service.service';
+import { TEXT} from '../../services/todo-service/todo-service.service';
 import { ToastService } from '../../services/toast-service/toast-service.service';
 
 @Component({
@@ -26,12 +25,16 @@ import { ToastService } from '../../services/toast-service/toast-service.service
 export class ToDoListComponent implements OnInit {
   texts = TEXT;
 
-  taskControl = new FormControl('', {
-    nonNullable: true,
-    validators: [Validators.required]
+  // Объединяем поля в FormGroup — это активирует (ngSubmit) на теге <form>
+  todoForm = new FormGroup({
+    task: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required]
+    }),
+    description: new FormControl('', {
+      nonNullable: true
+    })
   });
-
-  descriptionControl = new FormControl('', { nonNullable: true });
 
   Add_title = 'Add task';
   tooltip = 'Add todo';
@@ -48,22 +51,24 @@ export class ToDoListComponent implements OnInit {
   }
 
   onAdd(): void {
-    const text = this.taskControl.value;
+    if (this.todoForm.invalid || !this.todoForm.controls.task.value.trim()) {
+      return;
+    }
+
+    const { task, description } = this.todoForm.getRawValue();
+    const trimmedTask = task.trim();
     const newId: number = Math.max(0, ...this.texts.map(item => item.id)) + 1;
 
     TEXT.push({
       id: newId,
-      text: this.taskControl.value,
+      text: trimmedTask,
       isLoading: true,
-      description: this.descriptionControl.value,
+      description: description,
       selectedItemId: null
     });
 
-    this.toastService.showToast(`Task «${text}» add`);
-    
-    // Обязательно со скобками () для вызова метода сброса
-    this.taskControl.reset();
-    this.descriptionControl.reset();
+    this.toastService.showToast(`Task «${trimmedTask}» add`);
+    this.todoForm.reset();
   }
 
   onEdit(data: { editItem: string; id: number }): void {
@@ -83,6 +88,7 @@ export class ToDoListComponent implements OnInit {
     }, 500);
   }
 }
+
  
 
 
