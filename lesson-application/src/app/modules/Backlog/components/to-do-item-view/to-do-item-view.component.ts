@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TodoServiceService, Text} from '../../../../services/todo-service/todo-service.service';
+import { TodoApiService, Text} from '../../../../services/to-do-api-service/to-do-api-service.service';
 
 @Component({
   selector: 'app-to-do-item-view',
@@ -12,15 +12,15 @@ export class ToDoItemViewComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private todoService: TodoServiceService
+    private todoService: TodoApiService
   ) {}
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
-      const idParam = params.get('id'); // тип string | null
+      const id = params.get('id'); // тип string | null
 
-      if (idParam !== null) {
-        this.todoService.getItemById(idParam).subscribe(data => {
+      if (id !== null) {
+        this.todoService.getItemById(id).subscribe(data => {
           this.item = data;
         });
       }

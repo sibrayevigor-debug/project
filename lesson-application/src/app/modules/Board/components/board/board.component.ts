@@ -1,34 +1,42 @@
-import { Component, OnInit } from '@angular/core'; // Добавили OnInit
-import { TASK_STATUSES, TaskStatus,Text, TodoServiceService } from '../../../../services/todo-service/todo-service.service';
+import { Component, OnInit } from '@angular/core'; 
+import { Observable, map } from 'rxjs';
+import { TodoStorageService} from '../../../../services/todo-storage-service/todo-storage-service.service';
+import { TASK_STATUSES,  TaskStatus, Text} from '../../../../services/to-do-api-service/to-do-api-service.service';
 
 @Component({
   selector: 'app-board',
   templateUrl: './board.component.html',
   styleUrls: ['./board.component.scss']
 })
-export class BoardComponent implements OnInit { // Реализуем OnInit
+export class BoardComponent implements OnInit { 
 
-  // Массив задач, отображаемых на странице
-  texts: Text[] = [];
-   statuses = TASK_STATUSES;
 
-  constructor(private todoService: TodoServiceService) {}
+  // Словарь потоков для каждого статуса, чтобы не пересоздавать Observable в шаблоне
+  tasksByStatus$!: Record<TaskStatus, Observable<Text[]>>;
+
+  statuses = TASK_STATUSES;
+  
+  constructor(
+  private todoService: TodoStorageService,) {}
 
   // Вызываем загрузку при инициализации компонента
   ngOnInit(): void {
-    this.loadTodos();
+    //Загружаем задачи с сервера, если в хранилище ещё пусто
+     if (this.todoService.tasks.length === 0) {
+      this.todoService.loadItems().subscribe();
+     }
+
+      // Создаём реактивные потоки по статусам на основе потока из TodoStorageService
+      this.tasksByStatus$ = {
+      InProgress: this.getTasksByStatus$('InProgress'),
+      Completed: this.getTasksByStatus$('Completed')
+    };
   }
 
-  loadTodos(): void {
-    this.todoService.getItems().subscribe((items) => {
-      this.texts = items.map((item) => ({
-        ...item
-      }));
-    });
-  }
 
-  getTasksByStatus(status: TaskStatus): Text[] {
-    return this.texts.filter((item) => item.status === status);
+  private getTasksByStatus$(status: TaskStatus): Observable<Text[]> {
+    return this.todoService.tasks$.pipe(
+    map((items) => items.filter((item) => item.status === status))
+    );
   }
-
 }

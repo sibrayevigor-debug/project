@@ -1,28 +1,50 @@
-import { Component, OnInit} from '@angular/core';
+import { Component, OnInit, OnDestroy} from '@angular/core';
 import { Router } from '@angular/router'; 
-import { TaskStatus, TASK_STATUSES, TodoServiceService, Text } from '../../../../services/todo-service/todo-service.service';
+import { Subscription , BehaviorSubject, map, Observable, combineLatest} from 'rxjs';
+import { TaskStatus, TASK_STATUSES, Text } from '../../../../services/to-do-api-service/to-do-api-service.service';
 import { ToastService } from '../../../../services/toast-service/toast-service.service';
+import { TodoStorageService } from '../../../../services/todo-storage-service/todo-storage-service.service';
 import { Item } from '../todo-create-item/todo-create-item.component';
+
+
 
 @Component({
   selector: 'app-to-do-list',
   templateUrl: './to-do-list.component.html',
   styleUrls: ['./to-do-list.component.scss']
 })
-
-export class ToDoListComponent implements OnInit {
-
+export class ToDoListComponent implements OnInit, OnDestroy {
+  
+  // Текущий фильтр по статусу (null — показать все задачи)
   filterStatus: TaskStatus | null = null;
 
-    // Список доступных статусов (берётся из константы сервиса)
+  // Список доступных статусов (берётся из константы сервиса)
   statuses = TASK_STATUSES;
 
-   // Массив задач, отображаемых на странице
+  // Массив задач, отображаемых на странице
   texts: Text[] = [];
+
+  // Подписка для предотвращения утечек памяти при закрытии компонента
+  private subscription = new Subscription();
+
+  // Ссылка на активный интервал для остановки таймера при закрытии компонента
+  private intervalId?: ReturnType<typeof setInterval>;
+
+//Поток текущего значения фильтра 
+private filterStatusSubject = new BehaviorSubject<TaskStatus | null>(null);
+filterStatus$ = this.filterStatusSubject.asObservable();
+
+filteredTasks$: Observable<Text[]> = combineLatest([
+    this.todoService.tasks$,
+    this.filterStatus$
+  ]).pipe(
+    map(([tasks, status]) => 
+      status ? tasks.filter(task => task.status === status) : tasks)
+  );
 
   constructor(
     private toastService: ToastService , 
-    private todoService: TodoServiceService,
+    private todoService: TodoStorageService,
     private router: Router) {}
 
   // Переход на страницу просмотра конкретной задачи по её id
@@ -33,22 +55,18 @@ export class ToDoListComponent implements OnInit {
 
   // Загрузка задач из Fake API (GET)
   loadTodos(): void {
-    this.todoService.getItems().subscribe((items) => {
-      this.texts = items.map((item) => ({
-        ...item
-      }));
-    });
+    this.todoService.loadItems().subscribe();
   }
 
   // Удаление (DELETE)
   onDelete(id: string | number): void {
     const stringId = String(id);
-    const index = this.texts.findIndex(item => item.id === id);
-    if (index === -1) return;
+ const itemToDelete = this.texts.find((item) => String(item.id) === stringId);
+    if (!itemToDelete) return;
 
-    const deletedTitle = this.texts[index].name;
+    const deletedTitle = itemToDelete.name;
     this.todoService.deleteItem(stringId).subscribe(() => {
-      this.texts.splice(index, 1);
+      this.texts = this.texts.filter((item) => String(item.id) !== stringId);
       this.toastService.showToast(`Task «${deletedTitle}» deleted`);
     });
   }
@@ -65,11 +83,10 @@ export class ToDoListComponent implements OnInit {
       status: 'InProgress' as TaskStatus
     };
 
-    this.todoService.addItem(payload).subscribe((createdItem) => {
-      const addedItem = { ...createdItem };
-      this.texts.push(addedItem);
-      this.toastService.showToast(`Task «${createdItem.name}» add`);
-    });
+
+    this.todoService.addItem(payload).subscribe((createdItem: Text)=>{
+    this.toastService.showToast(`Task «${createdItem.name}» add`);
+  });
   }
 
   // Редактирование названия (PUT)
@@ -84,10 +101,8 @@ export class ToDoListComponent implements OnInit {
       name: data.editItem
     };
 
-    this.todoService.updateItem(updatedItem).subscribe(() => {
-      item.name = data.editItem; // обновляем локально
-      this.toastService.showToast(`Task «${editTitle}» change to «${data.editItem}»`);
-    });
+    this.todoService.updateItem(updatedItem).subscribe(()=>{
+      this.toastService.showToast(`Task «${editTitle}» change to «${data.editItem}»`);});
   }
 
   // Изменение статуса задачи (PUT)
@@ -103,32 +118,37 @@ export class ToDoListComponent implements OnInit {
       status: newStatus
     };
 
-    this.todoService.updateItem(updatedItem).subscribe(() => {
-      item.status = newStatus;
-      this.toastService.showToast(`Task «${item.name}» change to «${item.status}»`);
-    });
+    this.todoService.updateItem(updatedItem).subscribe(()=>{
+      this.toastService.showToast(`Task «${item.name}» change to «${newStatus}»`);});
   }
 
    // Обработчик смены фильтра (вызывается из <select>)
   onStatusFilterChange(status: TaskStatus | null): void {
-    this.filterStatus = status;
+    this.filterStatusSubject.next(status);
   }
 
   ngOnInit(): void {
-    // Первичная загрузка задач при инициализации компонента
-    this.todoService.getItems().subscribe((items) => {
-      this.texts = items.map((item) => ({
-        ...item,
-        isLoading: true,
-      }));
-    });
+   // Подписываемся на реактивный поток задач из BehaviorSubject
+    this.subscription.add(
+      this.todoService.tasks$.subscribe((items) => {
+        this.texts = items.map((item) => ({ ...item }));
+      })
+    );
+
+    this.loadTodos();
 
     // Через 500 мс снимаем флаг isLoading у всех задач
-    setInterval(() => {
-      this.texts.forEach((text) => {
-        text.isLoading = false;
-      });
-    }, 500);
+    // (имитация окончания «загрузки» — убирает спиннеры)
+  this.intervalId = setInterval(() => {
+    this.texts.forEach((text) => {
+      text.isLoading = false;
+    });
+  }, 500);
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+    if (this.intervalId)  clearInterval(this.intervalId);
   }
 
   // Геттер возвращает отфильтрованный список: если фильтр null — все задачи,

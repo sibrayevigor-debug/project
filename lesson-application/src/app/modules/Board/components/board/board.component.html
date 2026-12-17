@@ -5,7 +5,7 @@
     <h3>{{ status }}</h3>
 
     <app-board-component
-      *ngFor="let task of getTasksByStatus(status)"
+      *ngFor="let task of tasksByStatus$[status] | async"
       [item]="task">
     </app-board-component>
   </div>
