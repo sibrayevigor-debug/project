@@ -28,12 +28,18 @@ export class ToDoListComponent implements OnInit, OnDestroy {
   private filterStatusSubject = new BehaviorSubject<TaskStatus | null>(null);
   filterStatus$ = this.filterStatusSubject.asObservable();
 
+  // Поток состояния загрузки: изначально true (крутится спиннер)
+  private isLoadingSubject = new BehaviorSubject<boolean>(true);
+
   filteredTasks$: Observable<Text[]> = combineLatest([
     this.todoService.tasks$,
     this.filterStatus$,
+    this.isLoadingSubject
   ]).pipe(
-    map(([tasks, status]) => 
-      status ? tasks.filter(task => task.status === status) : tasks)
+    map(([tasks, status,isLoading]) => {
+      const filtered = status ? tasks.filter(task => task.status === status) : tasks;
+      return filtered.map(task => ({ ...task, isLoading }));
+    })
   );
 
   constructor(
@@ -133,23 +139,14 @@ export class ToDoListComponent implements OnInit, OnDestroy {
 
     this.loadTodos();
 
-    this.intervalId = setInterval(() => {
-      this.texts.forEach((text) => {
-        text.isLoading = false;
-      });
+    setTimeout(() => {
+      this.isLoadingSubject.next(false);
     }, 500);
   }
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
     if (this.intervalId) clearInterval(this.intervalId);
-  }
-
-  get filteredTexts() {
-    if (this.filterStatus === null) {
-      return this.texts;
-    }
-    return this.texts.filter(item => item.status === this.filterStatus);
   }
 }
 

@@ -14,7 +14,7 @@
   <div class="layout-container">
     <ul>
       <app-to-do-list-item-component
-        *ngFor="let text of filteredTexts"
+        *ngFor="let text of filteredTasks$ | async"
         [item]="text"
         (click)="Add_selectedItemId(text.id)"  
         (delete)="onDelete($event)"
