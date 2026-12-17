@@ -46,6 +46,8 @@ export class ToDoListComponent implements OnInit{
   validators: [Validators.required]
  });
 
+ descriptionControl = new FormControl('',{ nonNullable: true });
+
  Add_title =" Add task"
   newDescription=' ';
   tooltip ='Add todo';
@@ -60,8 +62,8 @@ export class ToDoListComponent implements OnInit{
     const newItem: Text =
     {id: newId+1 ,
      text: this.taskControl.value,
-     isLoading:true
-     description:description,
+     isLoading:true,
+     description:this.descriptionControl.value,
      selectedItemId:null
     }
     this.taskControl.reset;

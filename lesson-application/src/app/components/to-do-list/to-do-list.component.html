@@ -11,7 +11,7 @@
         (delete)="onDelete($event)">
       </app-to-do-list-item-component>
     </ul>
-  <form form class="vertical-form"  (ngSubmit)="onAdd(newItem, newDescription)"">
+  <form form class="vertical-form"  (ngSubmit)="onAdd()">
     <mat-form-field appearance="outline" class="Add_form">
     <mat-label>Add your new todo</mat-label>
     <input 
@@ -28,7 +28,7 @@
         name="Add_description"
         placeholder="Многострочный текст"
         rows="3"
-        [(ngModel)]="newDescription">
+        [formControl]="descriptionControl">
       </textarea>
     </mat-form-field>
 
