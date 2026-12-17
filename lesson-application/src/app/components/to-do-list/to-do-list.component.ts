@@ -1,6 +1,7 @@
+
 import { Component, OnInit} from '@angular/core';
-import { FormsModule } from '@angular/forms'; 
-import { NgFor} from '@angular/common';
+import { FormsModule, FormControl, ReactiveFormsModule, Validators } from '@angular/forms'; 
+import { NgFor } from '@angular/common';
 import { ToDoListItemComponentComponent } from '../to-do-list-item-component/to-do-list-item-component.component'
 import { ButtonComponent } from '../button-component/button-component.component';
 import { MatInputModule } from '@angular/material/input';
@@ -26,6 +27,7 @@ export let TEXT: Text[]  =[
   selector: 'app-to-do-list',
   standalone: true,
   imports: [FormsModule,
+    ReactiveFormsModule,
     NgFor,
     ToDoListItemComponentComponent,
     MatInputModule,
@@ -35,12 +37,16 @@ export let TEXT: Text[]  =[
   templateUrl: './to-do-list.component.html',
   styleUrls: ['./to-do-list.component.scss']
 })
-
 export class ToDoListComponent implements OnInit{
-  
   texts = TEXT;
-  newItem ='';
-  Add_title =" Add task";
+
+
+  taskControl = new FormControl('',{
+  nonNullable: true,
+  validators: [Validators.required]
+ });
+
+ Add_title =" Add task"
   newDescription=' ';
   tooltip ='Add todo';
 
@@ -48,16 +54,19 @@ export class ToDoListComponent implements OnInit{
     this.texts = this.texts.filter(item => item.id !== id);
     return this.texts;
 }
-  onAdd(text: string, description: string): Text[] {
+
+  onAdd(): Text[] {
     const newId: number = Math.max(0, ...this.texts.map(item => item.id)) + 1;
     const newItem: Text =
     {id: newId+1 ,
-     text: text,
-     isLoading:true,
+     text: this.taskControl.value,
+     isLoading:true
      description:description,
      selectedItemId:null
     }
+    this.taskControl.reset;
     return this.texts = [...this.texts, newItem];
+
 }
 ngOnInit(): void {
   
@@ -65,7 +74,6 @@ ngOnInit(): void {
       this.texts.forEach((text) => {
         text.isLoading = false;
     });}, 500);
- 
   }
 
 }
