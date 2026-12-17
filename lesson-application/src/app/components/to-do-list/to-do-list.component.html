@@ -1,5 +1,6 @@
 
 <body>
+
 <div class="todo-container">
   <h1>Todo List</h1>
 
@@ -10,17 +11,16 @@
         (delete)="onDelete($event)">
       </app-to-do-list-item-component>
     </ul>
-
-  <form (ngSubmit)="onAdd(newItem)">
+  <form action="submit" method="post">
     <mat-form-field appearance="outline" class="Add_form">
-      <mat-label>Add your new todo</mat-label>
-      <input 
-        matInput 
-        name="Add_todo" 
-        [(ngModel)]="newItem">
-    </mat-form-field>
+    <mat-label>Add your new todo</mat-label>
+    <input 
+      matInput 
+      [formControl]="taskControl"
+      name="Add_todo" >
+  </mat-form-field>
 
-    <app-button-component [title]="Add_title" class= "button--add" [Disable_active]="!newItem"></app-button-component>
+      <button  (click)="onAdd()" class="button button--add"  [disabled]="taskControl.invalid">Add task</button>
   </form>
 </div>
 
