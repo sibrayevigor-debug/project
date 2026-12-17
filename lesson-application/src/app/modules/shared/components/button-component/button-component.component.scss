@@ -7,21 +7,24 @@ button{
   cursor: pointer;  
 }
 
+/* Модификатор: кнопка «Delete» (красная) */
 :host(.button--delete) button {
     background-color: #861010;
 }
 
+/* Модификатор: кнопка «Save» (зелёная) */
 :host(.button--saw) button{
    background-color: #00f566;
 }
 
+/* Модификатор: кнопка «Add task» (зелёная, крупный шрифт) */
 :host(.button--add) button{ 
   background-color: #00f566;            
   font-size: 22px;
   border-radius: 2px;            
 }
 
-/* Стили для кнопки "Add task" */
+/* Стили для отключённой кнопки */
 button:disabled {
   background-color: #b4b3b3;
   opacity: 0.5;

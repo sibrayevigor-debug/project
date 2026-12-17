@@ -7,6 +7,9 @@ import { Component, Input } from '@angular/core';
   styleUrls: ['./button-component.component.scss']
 })
 export class ButtonComponent {
+  // Флаг «кнопка отключена»
   @Input() Disable_active!: boolean;
+
+  // Текст всплывающей подсказки
   @Input() Some_expnation: string ='Some expnation'; 
 }

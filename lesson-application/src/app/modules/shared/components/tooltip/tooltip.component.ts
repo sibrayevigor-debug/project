@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 
+// Динамически создаваемый компонент подсказки (используется директивой)
 @Component({
   selector: 'app-tooltip',
   templateUrl: './tooltip.component.html',

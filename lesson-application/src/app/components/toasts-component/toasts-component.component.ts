@@ -7,5 +7,6 @@ import { ToastService } from '../../services/toast-service/toast-service.service
   styleUrls: ['./toasts-component.component.scss']
 })
 export class ToastsComponent {
+   // toastService публичный, т.к. используется в шаблоне
    constructor(public toastService: ToastService) {}
 }

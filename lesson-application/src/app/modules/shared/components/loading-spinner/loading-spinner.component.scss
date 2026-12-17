@@ -1,5 +1,4 @@
-
-
+/* Крутящийся круг */
 .spinner {
   width: 40px;
   height: 40px;
@@ -9,6 +8,7 @@
   animation: spin 1s linear infinite;
 }
 
+/* Ключевые кадры вращения */
 @keyframes spin {
   to {
     transform: rotate(360deg);

@@ -1,0 +1,11 @@
+<!-- Форма появляется только когда item загружен -->
+<form *ngIf="item" class="task-details-form">
+  <h2>Task Details</h2>
+
+    <textarea 
+      id="taskDesc" 
+      name="taskDesc" 
+      rows="4" 
+      [value]="item.description" 
+      readonly></textarea>
+</form>
