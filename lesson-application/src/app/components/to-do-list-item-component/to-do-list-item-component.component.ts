@@ -1,5 +1,7 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { FormsModule } from '@angular/forms'; 
+
+
+import { Component, Input, Output, EventEmitter,  OnInit} from '@angular/core';
+import { FormsModule ,FormControl, ReactiveFormsModule } from '@angular/forms';
 import { NgIf} from '@angular/common';
 import { Text } from '../../services/todo-service/todo-service.service'
 import { ButtonComponent } from '../../modules/shared/components/button-component/button-component.component';
@@ -8,8 +10,11 @@ import { ButtonComponent } from '../../modules/shared/components/button-componen
 @Component({
   selector: 'app-to-do-list-item-component',
    standalone: true,
-   imports:[FormsModule,
+
+   imports:[
+    FormsModule,
     NgIf,
+    ReactiveFormsModule,
     ButtonComponent
    ],
   templateUrl: './to-do-list-item-component.component.html',
@@ -23,7 +28,7 @@ export class ToDoListItemComponentComponent {
 
   Edit_mode = false;
   editItem ='';
-
+  taskControl = new FormControl('', { nonNullable: true });
 
   Deleted_title ="Delete";
   Deleted_tooltip ="Delet todo";
@@ -40,6 +45,11 @@ export class ToDoListItemComponentComponent {
   }
 }
 
+  ngOnInit(): void {
+     this.taskControl.setValue(this.item.text);
+   }
+  
+
   startEdit(event: Event): void {
     event.stopPropagation(); // Блокируем срабатывание клика на <li>
     this.Edit_mode = true;
@@ -48,6 +58,7 @@ export class ToDoListItemComponentComponent {
   onRemove(event: Event): void {
     event.stopPropagation();
     this.delete.emit(this.item.id);
+
   }
   onEdit(): void {
     this.edit.emit({editItem: this.editItem,id: this.item.id });

@@ -1,5 +1,6 @@
 
 <body>
+
 <div class="todo-container">
   <h1>Todo List</h1>
 
@@ -11,17 +12,14 @@
         (edit)="onEdit($event)">
       </app-to-do-list-item-component>
     </ul>
-
-
- <!-- Первое поле: Input -->
-  <form form class="vertical-form"  (ngSubmit)="onAdd(newItem, newDescription)">
+  <form form class="vertical-form"  (ngSubmit)="onAdd()">
     <mat-form-field appearance="outline" class="Add_form">
-      <mat-label>Add your new todo</mat-label>
-      <input 
-        matInput 
-        name="Add_todo" 
-        [(ngModel)]="newItem">
-    </mat-form-field>
+    <mat-label>Add your new todo</mat-label>
+    <input 
+      matInput 
+      [formControl]="taskControl"
+      name="Add_todo" >
+  </mat-form-field>
 
     <!-- Второе поле: TextArea в отдельном mat-form-field -->
     <mat-form-field appearance="outline" class="Add_form">
@@ -31,7 +29,7 @@
         name="Add_description"
         placeholder="Многострочный текст"
         rows="3"
-        [(ngModel)]="newDescription">
+        [formControl]="descriptionControl">
       </textarea>
     </mat-form-field>
 
@@ -40,7 +38,7 @@
     class= "button--add"
     [title]="Add_title" 
     [Some_expnation] ="tooltip"  
-    [Disable_active]="!newItem"></app-button-component>
+    [Disable_active]="taskControl.invalid"></app-button-component>
   </form>
 </div>
 
