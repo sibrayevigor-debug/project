@@ -12,12 +12,15 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 export interface Text {
   id: number;
   text: string;
-  isLoading: boolean ; 
+  isLoading: boolean;
+  description:string;
+  selectedItemId:number | null;
+   
 }
 export let TEXT: Text[]  =[
-    {id: 0, text:'Buy a new gaming laptop', isLoading:true},
-    {id: 1, text:'Complete previous task',isLoading:true},
-    {id: 2, text:'Create some Angular app',isLoading:true}
+    {id: 0, text:'Buy a new gaming laptop', isLoading:true, description:"", selectedItemId:null},
+    {id: 1, text:'Complete previous task',isLoading:true,description:"", selectedItemId:null},
+    {id: 2, text:'Create some Angular app',isLoading:true,description:"", selectedItemId:null}
 ]
 
 @Component({
@@ -34,16 +37,20 @@ export let TEXT: Text[]  =[
   templateUrl: './to-do-list.component.html',
   styleUrls: ['./to-do-list.component.scss']
 })
-
 export class ToDoListComponent implements OnInit{
   texts = TEXT;
+
+
   taskControl = new FormControl('',{
   nonNullable: true,
   validators: [Validators.required]
  });
 
- Add_title =" Add task"
+ descriptionControl = new FormControl('',{ nonNullable: true });
 
+ Add_title =" Add task"
+  newDescription=' ';
+  tooltip ='Add todo';
 
   onDelete(id: number): Text[] {
     this.texts = this.texts.filter(item => item.id !== id);
@@ -55,7 +62,9 @@ export class ToDoListComponent implements OnInit{
     const newItem: Text =
     {id: newId+1 ,
      text: this.taskControl.value,
-     isLoading:true
+     isLoading:true,
+     description:this.descriptionControl.value,
+     selectedItemId:null
     }
     this.taskControl.reset;
     return this.texts = [...this.texts, newItem];

@@ -8,12 +8,11 @@ button{
 }
 
 :host(.button--delete) {
-  margin-left: auto;
+ flex-shrink: 0;
 }
 
 :host(.button--delete) button {
     background-color: #861010;
-    margin-left: auto;
 }
 
 :host(.button--add) button{ 

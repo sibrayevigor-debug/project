@@ -3,22 +3,17 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
 import { ToDoListComponent } from './components/to-do-list/to-do-list.component';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { ButtonComponent } from './components/button-component/button-component.component';
+import { SharedModule } from './modules/shared/shared.module';
 
 
 @NgModule({
   declarations: [
     AppComponent,
-    
   ],
   imports: [
     BrowserModule,
     ToDoListComponent,
-    MatFormFieldModule,
-    MatInputModule,
-    ButtonComponent
+    SharedModule
   ],
   providers: [],
   bootstrap: [AppComponent]

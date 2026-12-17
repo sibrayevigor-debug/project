@@ -19,20 +19,29 @@ import { ButtonComponent } from '../button-component/button-component.component'
 export class ToDoListItemComponentComponent {
   @Input({ required: true }) item!: Text;
   @Output() delete = new EventEmitter<number>();
+
   Deleted_title ="Delete"
+  tooltip ="Delet todo";
   taskControl = new FormControl('', { nonNullable: true });
 
    ngOnInit(): void {
      this.taskControl.setValue(this.item.text);
    }
-   
+  
+  Add_selectedItemId(id: number): void {
+    this.item.selectedItemId = id;
+  }
 
-  onRemove(): void {
+  onRemove(event: Event): void {
+    event.stopPropagation();
     this.delete.emit(this.item.id);
 
   }
   get isLoading(): boolean {
   return this.item.isLoading;
+  }
+  get selectedItemI_show(): boolean {
+  return this.item.selectedItemId != null;
 }
   
 }
