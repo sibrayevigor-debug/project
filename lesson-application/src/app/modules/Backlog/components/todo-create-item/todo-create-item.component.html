@@ -1,5 +1,4 @@
 <form class="vertical-form" [formGroup]="todoForm" (ngSubmit)="onBroadcast()">
->>>>>>> Observables-и-основы-потокового-программирования-Часть-3--Использование-RxJS-в-Angular-ДЗ
     <mat-form-field appearance="outline" class="Add_form">
       <mat-label i18n="@@matAddTodo">Add your new todo</mat-label>
       <input 
@@ -24,7 +23,7 @@
     <app-button-component 
     class= "button--add"
     [Some_expnation] ="tooltip"  
-     [Disable_active]="todoForm.invalid">
+     [Disable_active]="todoForm.invalid"
     i18n="@@buttonAdd">
 
      Add task

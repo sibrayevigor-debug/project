@@ -2,17 +2,17 @@
 
 <div class="todo-container">
   <h1 i18n="@@headingBaclog">Todo List</h1>
-<!-- Фильтр по статусу задачи -->
-  <select [(ngModel)]="filterStatus">
+
+  <!-- Фильтр по статусу задачи -->
+  <select [(ngModel)]="filterStatus" (ngModelChange)="onStatusFilterChange($event)">
     <option [ngValue]="null" i18n="@@filterStatusAll">All</option>
     <option *ngFor="let status of statuses" [ngValue]="status">
-       <span i18n="@@itemStatus">{status, select, InProgress {In Progress} Completed {Completed}}</span>
+      <ng-container i18n="@@itemStatus">{status, select, InProgress {In Progress} Completed {Completed}}</ng-container>
     </option>
   </select>
 
   <div class="layout-container">
     <ul>
-      <!-- Список задач: рендерим компонент для каждой через *ngFor -->
       <app-to-do-list-item-component
         *ngFor="let text of filteredTexts"
         [item]="text"
