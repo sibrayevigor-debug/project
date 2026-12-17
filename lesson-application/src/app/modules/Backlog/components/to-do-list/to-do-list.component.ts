@@ -13,7 +13,6 @@ import { Item } from '../todo-create-item/todo-create-item.component';
   templateUrl: './to-do-list.component.html',
   styleUrls: ['./to-do-list.component.scss']
 })
-
 export class ToDoListComponent implements OnInit, OnDestroy {
   
   // Текущий фильтр по статусу (null — показать все задачи)
@@ -53,16 +52,18 @@ filteredTasks$: Observable<Text[]> = combineLatest([
   this.router.navigate(['/tasks', id]);
   }
 
-    // Загрузка задач из Fake API (GET)
+
+  // Загрузка задач из Fake API (GET)
   loadTodos(): void {
     this.todoService.loadItems().subscribe();
   }
 
-// Удаление (DELETE)
+  // Удаление (DELETE)
   onDelete(id: string | number): void {
     const stringId = String(id);
-    const itemToDelete = this.texts.find((item) => String(item.id) === stringId);
-    if (!itemToDelete) return
+ const itemToDelete = this.texts.find((item) => String(item.id) === stringId);
+    if (!itemToDelete) return;
+
 
       const deletedTitle = itemToDelete.name;
       this.todoService.deleteItem(stringId).subscribe(() => {
@@ -70,17 +71,18 @@ filteredTasks$: Observable<Text[]> = combineLatest([
       });
   }
 
- // Добавление (POST)
-  onAdd(newItem:Item ): void {
+// Добавление (POST)
+  onAdd(newItem: Item): void {
     // Генерируем новый id как максимум существующих + 1
-    const newId: number = Math.max(0, ...this.texts.map(item => item.id)) + 1;
+    const newId: number = Math.max(0, ...this.texts.map(item => Number(item.id))) + 1;
     const payload = {
-    id: String(newId), // В json-server v1+ id должен быть строкой
-    name: newItem.name,
-    isLoading: true,
-    description: newItem.description,
-    status: 'InProgress' as TaskStatus
-  };
+      id: String(newId), // В json-server v1+ id должен быть строкой
+      name: newItem.name,
+      isLoading: true,
+      description: newItem.description,
+      status: 'InProgress' as TaskStatus
+    };
+
 
     this.todoService.addItem(payload).subscribe((createdItem: Text)=>{
     this.toastService.showToast($localize`:@@toastTaskAdd:Task «${createdItem.name}:taskName:» add`);
@@ -88,32 +90,32 @@ filteredTasks$: Observable<Text[]> = combineLatest([
   }
 
   // Редактирование названия (PUT)
-  onEdit(data: { editItem: string; id: string | number}): void {
-     const stringId = String(data.id);
-     const item = this.texts.find(item => String(item.id) === stringId);
-     if (!item) return// не нашли — выходим
-      
-     const editTitle = item.name;// старое имя для сообщения
-     const updatedItem = {
-    ...item,
-    name: data.editItem
+  onEdit(data: { editItem: string; id: string | number }): void {
+    const stringId = String(data.id);
+    const item = this.texts.find(item => String(item.id) === stringId);
+    if (!item) return; // не нашли — выходим
+
+    const editTitle = item.name; // старое имя для сообщения
+    const updatedItem = {
+      ...item,
+      name: data.editItem
     };
 
     this.todoService.updateItem(updatedItem).subscribe(()=>{
       this.toastService.showToast($localize`:@@toastTaskEdit:Task «${editTitle}:taskName:» change to «${data.editItem}»`);});
   }
 
- // Изменение статуса задачи (PUT)
-  onStatus(data: {statusItem: boolean; id: string | number}): void {
+  // Изменение статуса задачи (PUT)
+  onStatus(data: { statusItem: boolean; id: string | number }): void {
     const stringId = String(data.id);
-     const item = this.texts.find(item => String(item.id) === stringId);
-     if (!item) return
-      
-     // true из чекбокса  Completed, иначе InProgress
-     const newStatus: TaskStatus = data.statusItem === true ? 'Completed' : 'InProgress';
-     const updatedItem = {
-    ...item,
-    status: newStatus
+    const item = this.texts.find(item => String(item.id) === stringId);
+    if (!item) return;
+
+    // true из чекбокса → Completed, иначе InProgress
+    const newStatus: TaskStatus = data.statusItem === true ? 'Completed' : 'InProgress';
+    const updatedItem = {
+      ...item,
+      status: newStatus
     };
 
     // Переводимое название статуса специально для уведомления

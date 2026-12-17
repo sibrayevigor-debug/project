@@ -1,8 +1,7 @@
-
 <body>
+
 <div class="todo-container">
   <h1 i18n="@@headingBaclog">Todo List</h1>
-
 <!-- Фильтр по статусу задачи -->
   <select [(ngModel)]="filterStatus">
     <option [ngValue]="null" i18n="@@filterStatusAll">All</option>
@@ -12,28 +11,29 @@
   </select>
 
   <div class="layout-container">
-  <ul>
-    <!-- Список задач: рендерим компонент для каждой через *ngFor -->
-    <app-to-do-list-item-component
-    *ngFor="let text of filteredTexts"
-    [item]="text"
-    (click)="Add_selectedItemId(text.id)"  
-    (delete)="onDelete($event)"
-    (edit)="onEdit($event)"
-    (status)="onStatus($event)">
-    </app-to-do-list-item-component>
-  </ul>
+    <ul>
+      <!-- Список задач: рендерим компонент для каждой через *ngFor -->
+      <app-to-do-list-item-component
+        *ngFor="let text of filteredTexts"
+        [item]="text"
+        (click)="Add_selectedItemId(text.id)"  
+        (delete)="onDelete($event)"
+        (edit)="onEdit($event)"
+        (status)="onStatus($event)">
+      </app-to-do-list-item-component>
+    </ul>
 
-   <!-- Правый блок: сюда роутер вставляет дочерний компонент (просмотр задачи) -->
-  <div class="right-block">
-    <router-outlet></router-outlet>
-  </div>
+    <!-- Правый блок: сюда роутер вставляет дочерний компонент (просмотр задачи) -->
+    <div class="right-block">
+      <router-outlet></router-outlet>
+    </div>
   </div>
 
-   <!-- Форма добавления новой задачи -->
+  <!-- Форма добавления новой задачи -->
   <app-todo-create-item (ITEM)="onAdd($event)"></app-todo-create-item>
 </div>
 
 <!-- Всплывающие уведомления -->
 <app-toasts-component></app-toasts-component>
+
 </body>
