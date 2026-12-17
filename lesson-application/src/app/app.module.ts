@@ -23,6 +23,7 @@ import { ToastsComponent } from './components/toasts-component/toasts-component.
   ],
   imports: [
     BrowserModule,
+    BrowserModule,
     BrowserAnimationsModule,
     FormsModule,
     HttpClientModule,

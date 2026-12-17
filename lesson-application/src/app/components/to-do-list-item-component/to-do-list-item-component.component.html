@@ -14,14 +14,19 @@
      <input type="checkbox" [(ngModel)]="statusItem" (ngModelChange)="onStatus()">
 
      <ng-container *ngIf="Edit_mode; else viewMode">
-     <input [(ngModel)]="editItem"  />
+<input 
+        [formControl]="editControl" 
+        (click)="$event.stopPropagation()"
+        (keyup.enter)="onEdit($event)" />
+      
       <app-button-component
-      [Disable_active]="!editItem" 
-      [Some_expnation] ="Edit_tooltip"
-      (click)="onEdit()"
-      class="button--saw" >
-      Save 
-    </app-button-component>
+        [Disable_active]="editControl.invalid" 
+        [title]="Edit_title" 
+        [Some_expnation]="Edit_tooltip"
+        (click)="onEdit($event)"
+        class="button--saw">
+        Save 
+      </app-button-component>
     </ng-container>
 
 
