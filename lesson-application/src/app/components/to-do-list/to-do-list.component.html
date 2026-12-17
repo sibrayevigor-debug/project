@@ -14,11 +14,11 @@
     <mat-label>Add your new todo</mat-label>
     <input 
       matInput 
-      name="Add_todo" 
-      [(ngModel)]="newItem">
+      [formControl]="taskControl"
+      name="Add_todo" >
   </mat-form-field>
 
-      <button  (click)="onAdd(newItem)" class="button button--add" [disabled]="!newItem">Add task</button>
+      <button  (click)="onAdd()" class="button button--add"  [disabled]="taskControl.invalid">Add task</button>
   </form>
 </div>
 </body>

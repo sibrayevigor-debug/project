@@ -1,5 +1,5 @@
 import { Component} from '@angular/core';
-import { FormsModule } from '@angular/forms'; 
+import { FormsModule, FormControl, ReactiveFormsModule, Validators } from '@angular/forms'; 
 import { NgFor } from '@angular/common';
 import { ToDoListItemComponentComponent } from '../to-do-list-item-component/to-do-list-item-component.component'
 import { MatInputModule } from '@angular/material/input';
@@ -21,10 +21,11 @@ export let TEXT: Text[]  =[
   selector: 'app-to-do-list',
   standalone: true,
   imports: [FormsModule,
+    ReactiveFormsModule,
     NgFor,
     ToDoListItemComponentComponent,
     MatInputModule,
-     MatFormFieldModule
+    MatFormFieldModule,
   ],
   templateUrl: './to-do-list.component.html',
   styleUrls: ['./to-do-list.component.scss']
@@ -35,21 +36,26 @@ export let TEXT: Text[]  =[
 export class ToDoListComponent {
   
   texts = TEXT;
-  newItem ='';
+
+  taskControl = new FormControl('',{
+  nonNullable: true,
+  validators: [Validators.required]
+ });
 
   onDelete(id: number): Text[] {
     this.texts = this.texts.filter(item => item.id !== id);
     return this.texts;
 
 }
-  onAdd(text: string): Text[] {
-
+  onAdd(): Text[] {
     const newId: number = Math.max(0, ...this.texts.map(item => item.id)) + 1;
     const newItem: Text =
     {id: newId+1 ,
-     text: text,
+     text: this.taskControl.value,
     }
+    this.taskControl.reset;
     return this.texts = [...this.texts, newItem];
+
   }
 
 }
