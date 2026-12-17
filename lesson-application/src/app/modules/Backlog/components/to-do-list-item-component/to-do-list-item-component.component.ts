@@ -1,11 +1,7 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
-<<<<<<< HEAD:lesson-application/src/app/modules/Backlog/components/to-do-list-item-component/to-do-list-item-component.component.ts
-import { Router } from '@angular/router'; 
-import { Text } from '../../../../services/todo-service/todo-service.service';
-=======
 import { FormControl, Validators } from '@angular/forms';
-import { Text } from '../../services/todo-service/todo-service.service';
->>>>>>> Маршрутизация-ДЗ:lesson-application/src/app/components/to-do-list-item-component/to-do-list-item-component.component.ts
+import { Text } from '../../../../services/todo-service/todo-service.service';
+
 
 @Component({
   selector: 'app-to-do-list-item-component',
