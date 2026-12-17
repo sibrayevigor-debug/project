@@ -1,7 +1,9 @@
-import { Component} from '@angular/core';
-import { FormsModule } from '@angular/forms'; 
+
+import { Component, OnInit} from '@angular/core';
+import { FormsModule, FormControl, ReactiveFormsModule, Validators } from '@angular/forms'; 
 import { NgFor } from '@angular/common';
 import { ToDoListItemComponentComponent } from '../to-do-list-item-component/to-do-list-item-component.component'
+import { ButtonComponent } from '../button-component/button-component.component';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
@@ -10,50 +12,69 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 export interface Text {
   id: number;
   text: string;
+  isLoading: boolean ; 
 }
 export let TEXT: Text[]  =[
-    {id: 0, text:'Buy a new gaming laptop'},
-    {id: 1, text:'Complete previous task'},
-    {id: 2, text:'Create some Angular app'}
+    {id: 0, text:'Buy a new gaming laptop', isLoading:true},
+    {id: 1, text:'Complete previous task',isLoading:true},
+    {id: 2, text:'Create some Angular app',isLoading:true}
 ]
 
 @Component({
   selector: 'app-to-do-list',
   standalone: true,
   imports: [FormsModule,
+    ReactiveFormsModule,
     NgFor,
     ToDoListItemComponentComponent,
     MatInputModule,
-     MatFormFieldModule
+    MatFormFieldModule,
+    ButtonComponent
   ],
   templateUrl: './to-do-list.component.html',
   styleUrls: ['./to-do-list.component.scss']
 })
 
-
-
-export class ToDoListComponent {
-  
+export class ToDoListComponent implements OnInit{
   texts = TEXT;
-  newItem ='';
+  taskControl = new FormControl('',{
+  nonNullable: true,
+  validators: [Validators.required]
+ });
+
+ Add_title =" Add task"
+
 
   onDelete(id: number): Text[] {
     this.texts = this.texts.filter(item => item.id !== id);
     return this.texts;
-
 }
-  onAdd(text: string): Text[] {
 
+  onAdd(): Text[] {
     const newId: number = Math.max(0, ...this.texts.map(item => item.id)) + 1;
     const newItem: Text =
     {id: newId+1 ,
-     text: text,
+     text: this.taskControl.value,
+     isLoading:true
     }
+    this.taskControl.reset;
     return this.texts = [...this.texts, newItem];
+
+}
+ngOnInit(): void {
+  
+   setInterval(() => {
+      this.texts.forEach((text) => {
+        text.isLoading = false;
+    });}, 500);
   }
 
 }
  
+
+
+
+    
 
 
 

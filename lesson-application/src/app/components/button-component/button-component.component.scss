@@ -1,0 +1,33 @@
+/* Стили для кнопок */
+button{
+  color: #111111;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 2px;
+  cursor: pointer;  
+}
+
+:host(.button--delete) {
+  margin-left: auto;
+}
+
+:host(.button--delete) button {
+    background-color: #861010;
+    margin-left: auto;
+}
+
+:host(.button--add) button{ 
+  background-color: #00f566;            
+  font-size: 22px;
+  border-radius: 2px;            
+}
+
+/* Стили для кнопки "Add task" */
+button:disabled {
+  background-color: #b4b3b3;
+  opacity: 0.5;
+  color: #747070;
+  cursor: default
+}
+
+
