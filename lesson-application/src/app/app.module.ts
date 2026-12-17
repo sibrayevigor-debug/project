@@ -1,4 +1,4 @@
-import { NgModule, OnInit } from '@angular/core';
+import { NgModule} from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'; // нужен для Angular Material
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -7,9 +7,10 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { RouterModule, Routes } from '@angular/router';
 
+
 import { AppComponent } from './app.component';
 import { SharedModule } from './modules/shared/shared.module';
-import { TodoStorageService } from './services/todo-storage-service/todo-storage-service.service';
+
 
 const routes: Routes = [
   { path: '', redirectTo: '/tasks', pathMatch: 'full' },
@@ -42,12 +43,6 @@ const routes: Routes = [
   providers: [],
   bootstrap: [AppComponent]
 })
-export class AppModule implements OnInit { 
-
-  constructor(private todoService: TodoStorageService) { }
-
-  ngOnInit(): void {
-    this.todoService.loadItems().subscribe();
-  }
+export class AppModule  { 
 
 }

@@ -1,3 +1,4 @@
+/* Стили для всего тела страницы — центрируем приложение */
 body {
     display: flex;     
     justify-content: center;
@@ -18,20 +19,10 @@ body {
    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
-.board-columns {
-    flex: 1;
-    display: flex;
-    display: grid;
-    grid-template-columns: 1fr 1fr; 
-    gap: 40px; 
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-}
-
+/*Колонка доски задач (Board)*/
 .board-column {
   min-width: 0; 
-  box-sizing: border-box; /* Чтобы padding не увеличивал ширину сверх 100% */
-  overflow-wrap: anywhere; /* Разрывает слишком длинные слова на границе блока */
-  word-break: break-word;  /* Запасной вариант для старых браузеров */ 
+  box-sizing: border-box; 
+  overflow-wrap: anywhere; 
+  word-break: break-word;  
 }

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="translateTittle" datatype="html">
+        <source>language</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">484</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tooltipBacklog" datatype="html">
+        <source>go to the Backlog</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">497</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="buttonBacklog" datatype="html">
+        <source> Backlog </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">500,502</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tooltipBoard" datatype="html">
+        <source>go to the Board</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">507</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="buttonBoard" datatype="html">
+        <source> Board </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">510,512</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="headingDetails" datatype="html">
+        <source>Task Details</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-item-view/to-do-item-view.component.html</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="itemStatus" datatype="html">
+        <source>{VAR_SELECT, select, InProgress {In Progress} Completed {Completed}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list-item-component/to-do-list-item-component.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Board/components/board/board.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="buttonSave" datatype="html">
+        <source> Save </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list-item-component/to-do-list-item-component.component.html</context>
+          <context context-type="linenumber">34,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="buttonDelete" datatype="html">
+        <source> Delete </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list-item-component/to-do-list-item-component.component.html</context>
+          <context context-type="linenumber">48,50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tooltipDeleteTodo" datatype="html">
+        <source>Delete todo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list-item-component/to-do-list-item-component.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tooltipSaveTodo" datatype="html">
+        <source>Save todo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list-item-component/to-do-list-item-component.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="headingBaclog" datatype="html">
+        <source>Todo List</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.html</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="filterStatusAll" datatype="html">
+        <source>All</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.html</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="toastTaskDeleted" datatype="html">
+        <source>Task «<x id="taskName" equiv-text="deletedTitle"/>» deleted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="toastTaskAdd" datatype="html">
+        <source>Task «<x id="taskName" equiv-text="createdItem.name"/>» add</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="toastTaskEdit" datatype="html">
+        <source>Task «<x id="taskName" equiv-text="editTitle"/>» change to «<x id="PH_1" equiv-text="data.editItem"/>»</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="statusCompleted" datatype="html">
+        <source>Completed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">121</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="statusInProgress" datatype="html">
+        <source>In Progress</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="toastTaskStatus" datatype="html">
+        <source>Task «<x id="PH" equiv-text="item.name"/>» change to «<x id="PH_1" equiv-text="statusLabel"/>»</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/to-do-list/to-do-list.component.ts</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="matAddTodo" datatype="html">
+        <source>Add your new todo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/todo-create-item/todo-create-item.component.html</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="matDescription" datatype="html">
+        <source>Description</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/todo-create-item/todo-create-item.component.html</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="buttonAdd" datatype="html">
+        <source> Add task </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/todo-create-item/todo-create-item.component.html</context>
+          <context context-type="linenumber">30,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tooltipAddTodo" datatype="html">
+        <source>Add todo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/modules/Backlog/components/todo-create-item/todo-create-item.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

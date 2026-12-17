@@ -2,7 +2,7 @@
 <body>
 <div class="todo-container">
     <div class="board-column" *ngFor="let status of statuses">
-    <h3>{{ status }}</h3>
+    <h3 i18n="@@itemStatus">{status, select, InProgress {In Progress} Completed {Completed}}</h3>
 
     <app-board-component
       *ngFor="let task of tasksByStatus$[status] | async"

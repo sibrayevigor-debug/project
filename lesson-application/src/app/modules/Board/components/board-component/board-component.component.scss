@@ -1,7 +1,9 @@
+/* Делает сам корневой тег компонента (app-board-component) блочным элементом */
 :host {
   display: block;
 }
 
+/* Базовые стили карточки задачи на доске */
 .board-card {
   background-color: #ffffff;
   color: #000000;
@@ -11,11 +13,12 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
 }
 
-
+/* Модификатор фона для задач в статусе "В процессе" (InProgress) */
 .badge-progress {
  background-color: #c4c4d4;;
 }
 
+/* Модификатор фона для завершенных задач (Completed) */
 .badge-done {
  background-color:  #c4d4c7;;
 }

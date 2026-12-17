@@ -19,7 +19,8 @@ export class TodoCreateItemComponent {
 
   newName ='';             // название задачи
   newDescription=' ';      // описание задачи
-  tooltip ='Add todo';     // текст тултипа на кнопке
+
+  tooltip =$localize`:@@tooltipAddTodo:Add todo`;     // текст тултипа на кнопке
 
   todoForm = new FormGroup({
     newName: new FormControl('', {

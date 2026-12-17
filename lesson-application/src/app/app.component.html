@@ -480,23 +480,38 @@
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * End of Placeholder * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<header class="app-header">
+  <div class="logo" i18n="@@translateTittle">language</div>
 
+   <!-- Ссылки для перехода между языковыми сборками (en-US и ru) -->
+  <div class="lang-switcher">
+  <a href="/en-US/" [class.active]="currentLocale === 'en-US'">EN</a>
+  <a href="/ru/" [class.active]="currentLocale === 'ru'">RU</a>
+</div>
+</header>
 
 <div class="layout-wrapper">
   <nav class="nav-menu">
+
+     <!-- Кнопка перехода в список задач (Backlog) -->
     <app-button-component 
       routerLink="/tasks" 
       routerLinkActive="active"
       Some_expnation="go to the Backlog"
-      class="button--navigat">
+      i18n-Some_expnation="@@tooltipBacklog"
+      class="button--navigat"
+      i18n="@@buttonBacklog">
       Backlog
     </app-button-component>
 
+    <!-- Кнопка перехода на канбан-доску (Board) -->
     <app-button-component 
       routerLink="/board" 
       routerLinkActive="active"
       Some_expnation="go to the Board"
-      class="button--navigat">
+      i18n-Some_expnation="@@tooltipBoard"
+      class="button--navigat"
+      i18n="@@buttonBoard">
       Board
     </app-button-component>
   </nav>

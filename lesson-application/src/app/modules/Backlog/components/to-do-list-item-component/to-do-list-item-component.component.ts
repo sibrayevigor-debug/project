@@ -2,8 +2,6 @@ import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { Text } from '../../../../services/to-do-api-service/to-do-api-service.service';
 
-
-
 @Component({
   selector: 'app-to-do-list-item-component',
   templateUrl: './to-do-list-item-component.component.html',
@@ -22,8 +20,8 @@ export class ToDoListItemComponent implements OnInit {
   statusItem = false;
   selectedItemI_show = false;
 
-  Deleted_tooltip = 'Delete todo';
-  Edit_tooltip = 'Save todo';
+  Deleted_tooltip = $localize`:@@tooltipDeleteTodo:Delete todo`;
+  Edit_tooltip = $localize`:@@tooltipSaveTodo:Save todo`;
 
   editControl = new FormControl('', {
     nonNullable: true,
