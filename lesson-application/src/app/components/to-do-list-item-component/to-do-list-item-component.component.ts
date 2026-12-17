@@ -1,14 +1,19 @@
+
+
 import { Component, Input, Output, EventEmitter,  OnInit} from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormsModule ,FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgIf} from '@angular/common';
-import { Text } from '../to-do-list/to-do-list.component';
-import { ButtonComponent } from '../button-component/button-component.component';
+import { Text } from '../../services/todo-service/todo-service.service'
+import { ButtonComponent } from '../../modules/shared/components/button-component/button-component.component';
 
 
 @Component({
   selector: 'app-to-do-list-item-component',
    standalone: true,
-   imports:[NgIf,
+
+   imports:[
+    FormsModule,
+    NgIf,
     ReactiveFormsModule,
     ButtonComponent
    ],
@@ -19,17 +24,36 @@ import { ButtonComponent } from '../button-component/button-component.component'
 export class ToDoListItemComponentComponent {
   @Input({ required: true }) item!: Text;
   @Output() delete = new EventEmitter<number>();
+  @Output() edit = new EventEmitter<{ editItem: string; id: number }>();
 
-  Deleted_title ="Delete"
-  tooltip ="Delet todo";
-  taskControl = new FormControl('', { nonNullable: true });
+  Edit_mode = false;
+  editControl = new FormControl('', {
+        nonNullable: true,
+        validators: [Validators.required]})
 
-   ngOnInit(): void {
-     this.taskControl.setValue(this.item.text);
+  Deleted_title ="Delete";
+  Deleted_tooltip ="Delet todo";
+
+  Edit_title ="Save";
+  Edit_tooltip ="Save todo";
+
+  Add_selectedItemId(id: number, event: MouseEvent): void {
+  this.item.selectedItemId = id;
+
+  const target = event.target as HTMLElement;
+  if (target.tagName !== 'INPUT') {
+    this.Edit_mode = false;
+  }
+}
+
+  ngOnInit(): void {
+     this.editControl.setValue(this.item.text);
    }
   
-  Add_selectedItemId(id: number): void {
-    this.item.selectedItemId = id;
+
+  startEdit(event: Event): void {
+    event.stopPropagation(); // Блокируем срабатывание клика на <li>
+    this.Edit_mode = true;
   }
 
   onRemove(event: Event): void {
@@ -37,11 +61,21 @@ export class ToDoListItemComponentComponent {
     this.delete.emit(this.item.id);
 
   }
+  onEdit(): void {
+    const updatedText = this.editControl.value.trim();
+    if (this.editControl.invalid || !updatedText) {
+      return;
+    }
+
+    // Передаём значение из editControl.value и выключаем режим редактирования
+    this.edit.emit({ editItem: updatedText, id: this.item.id });
+    this.Edit_mode = false;
+  }
+
   get isLoading(): boolean {
   return this.item.isLoading;
   }
   get selectedItemI_show(): boolean {
   return this.item.selectedItemId != null;
 }
-  
 }

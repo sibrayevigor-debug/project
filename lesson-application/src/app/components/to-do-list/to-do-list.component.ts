@@ -1,84 +1,94 @@
-
-import { Component, OnInit} from '@angular/core';
-import { FormsModule, FormControl, ReactiveFormsModule, Validators } from '@angular/forms'; 
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgFor } from '@angular/common';
-import { ToDoListItemComponentComponent } from '../to-do-list-item-component/to-do-list-item-component.component'
-import { ButtonComponent } from '../button-component/button-component.component';
+import { ToDoListItemComponentComponent } from '../to-do-list-item-component/to-do-list-item-component.component';
+import { ButtonComponent } from '../../modules/shared/components/button-component/button-component.component';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-
-
-
-export interface Text {
-  id: number;
-  text: string;
-  isLoading: boolean;
-  description:string;
-  selectedItemId:number | null;
-   
-}
-export let TEXT: Text[]  =[
-    {id: 0, text:'Buy a new gaming laptop', isLoading:true, description:"", selectedItemId:null},
-    {id: 1, text:'Complete previous task',isLoading:true,description:"", selectedItemId:null},
-    {id: 2, text:'Create some Angular app',isLoading:true,description:"", selectedItemId:null}
-]
+import { TEXT} from '../../services/todo-service/todo-service.service';
+import { ToastService } from '../../services/toast-service/toast-service.service';
 
 @Component({
   selector: 'app-to-do-list',
   standalone: true,
-  imports: [FormsModule,
+  imports: [
     ReactiveFormsModule,
     NgFor,
     ToDoListItemComponentComponent,
     MatInputModule,
     MatFormFieldModule,
-    ButtonComponent
+    ButtonComponent,
   ],
   templateUrl: './to-do-list.component.html',
   styleUrls: ['./to-do-list.component.scss']
 })
-export class ToDoListComponent implements OnInit{
+export class ToDoListComponent implements OnInit {
   texts = TEXT;
 
+  // Объединяем поля в FormGroup — это активирует (ngSubmit) на теге <form>
+  todoForm = new FormGroup({
+    task: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required]
+    }),
+    description: new FormControl('', {
+      nonNullable: true
+    })
+  });
 
-  taskControl = new FormControl('',{
-  nonNullable: true,
-  validators: [Validators.required]
- });
+  Add_title = 'Add task';
+  tooltip = 'Add todo';
 
- descriptionControl = new FormControl('',{ nonNullable: true });
+  constructor(private toastService: ToastService) {}
 
- Add_title =" Add task"
-  newDescription=' ';
-  tooltip ='Add todo';
-
-  onDelete(id: number): Text[] {
-    this.texts = this.texts.filter(item => item.id !== id);
-    return this.texts;
-}
-
-  onAdd(): Text[] {
-    const newId: number = Math.max(0, ...this.texts.map(item => item.id)) + 1;
-    const newItem: Text =
-    {id: newId+1 ,
-     text: this.taskControl.value,
-     isLoading:true,
-     description:this.descriptionControl.value,
-     selectedItemId:null
+  onDelete(id: number): void {
+    const index = TEXT.findIndex(item => item.id === id);
+    if (index !== -1) {
+      const deletedTitle = TEXT[index].text;
+      TEXT.splice(index, 1);
+      this.toastService.showToast(`Task «${deletedTitle}» deleted`);
     }
-    this.taskControl.reset;
-    return this.texts = [...this.texts, newItem];
-
-}
-ngOnInit(): void {
-  
-   setInterval(() => {
-      this.texts.forEach((text) => {
-        text.isLoading = false;
-    });}, 500);
   }
 
+  onAdd(): void {
+    if (this.todoForm.invalid || !this.todoForm.controls.task.value.trim()) {
+      return;
+    }
+
+    const { task, description } = this.todoForm.getRawValue();
+    const trimmedTask = task.trim();
+    const newId: number = Math.max(0, ...this.texts.map(item => item.id)) + 1;
+
+    TEXT.push({
+      id: newId,
+      text: trimmedTask,
+      isLoading: true,
+      description: description,
+      selectedItemId: null
+    });
+
+    this.toastService.showToast(`Task «${trimmedTask}» add`);
+    this.todoForm.reset();
+  }
+
+  onEdit(data: { editItem: string; id: number }): void {
+    const item = TEXT.find(item => item.id === data.id);
+    if (item) {
+      const oldTitle = item.text;
+      item.text = data.editItem;
+      this.toastService.showToast(`Task «${oldTitle}» change to «${data.editItem}»`);
+    }
+  }
+
+  ngOnInit(): void {
+    setInterval(() => {
+      this.texts.forEach((text) => {
+        text.isLoading = false;
+      });
+    }, 500);
+  }
 }
+
  
 
 

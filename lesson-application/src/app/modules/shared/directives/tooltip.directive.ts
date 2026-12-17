@@ -1,5 +1,5 @@
-import { ApplicationRef, ComponentFactoryResolver, ComponentRef, Directive, ElementRef, EmbeddedViewRef, HostListener, Injector, Input, OnDestroy  } from '@angular/core';
-import { TooltipComponent } from '../components/tooltip/tooltip.component';
+import { ApplicationRef, ComponentFactoryResolver, ComponentRef, Directive, ElementRef, EmbeddedViewRef, HostListener, Injector, Input, OnDestroy } from '@angular/core';
+import { TooltipComponent } from '../../../components/tooltip/tooltip.component';
 
 @Directive({
   selector: '[tooltip]',
@@ -8,7 +8,6 @@ import { TooltipComponent } from '../components/tooltip/tooltip.component';
 export class TooltipDirective implements OnDestroy {
 
   @Input() tooltip='';
-
   private componentRef: ComponentRef<any> | null = null;
 
   constructor(
@@ -18,6 +17,7 @@ export class TooltipDirective implements OnDestroy {
     private injector: Injector) {
 
      }
+     
 
       // Исчезновение
       @HostListener('mouseleave')

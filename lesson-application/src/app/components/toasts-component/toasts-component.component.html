@@ -1,0 +1,8 @@
+<div class="toast-container">
+  <div 
+    *ngFor="let toast of toastService.getToast(); let i = index" 
+    class="toast-item"
+    (click)="toastService.remove(toast)">
+    {{ toast }}
+  </div>
+</div>
