@@ -1,21 +1,12 @@
 
 import { Component, Input, Output, EventEmitter,  OnInit} from '@angular/core';
-import { FormsModule ,FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { NgIf} from '@angular/common';
+import { FormControl, Validators } from '@angular/forms';
 import { Text } from '../../services/todo-service/todo-service.service'
-import { ButtonComponent } from '../../modules/shared/components/button-component/button-component.component';
+
 
 
 @Component({
   selector: 'app-to-do-list-item-component',
-   standalone: true,
-
-   imports:[
-    FormsModule,
-    NgIf,
-    ReactiveFormsModule,
-    ButtonComponent
-   ],
   templateUrl: './to-do-list-item-component.component.html',
   styleUrls: ['./to-do-list-item-component.component.scss']
 })
