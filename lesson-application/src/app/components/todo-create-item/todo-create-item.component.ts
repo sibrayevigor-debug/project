@@ -1,0 +1,49 @@
+
+import { Component, EventEmitter, Output } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+
+export interface Item {
+  name: string;
+  description:string;  
+}
+
+@Component({
+  selector: 'app-todo-create-item',
+  templateUrl: './todo-create-item.component.html',
+  styleUrls: ['./todo-create-item.component.scss']
+})
+export class TodoCreateItemComponent {
+  
+  @Output() ITEM = new EventEmitter<Item>();
+
+  newName ='';
+  newDescription=' ';
+  tooltip ='Add todo';
+
+  todoForm = new FormGroup({
+    newName: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required]
+    }),
+    newDescription: new FormControl('', {
+      nonNullable: true
+    })
+  });
+
+  
+  onBroadcast(): void {
+    if (this.todoForm.invalid) return;
+
+    const { newName, newDescription } = this.todoForm.getRawValue();
+    const trimmedName = newName.trim();
+    if (!trimmedName) return;
+
+    const newItem: Item = {
+      name: trimmedName,
+      description: newDescription.trim()
+    };
+
+    this.ITEM.emit(newItem);
+    this.todoForm.reset();
+  }
+}

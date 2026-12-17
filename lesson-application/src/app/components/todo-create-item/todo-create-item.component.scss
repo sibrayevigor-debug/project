@@ -1,0 +1,18 @@
+form {
+   display: flex;
+  flex-direction: column;
+  gap: 8px; 
+  max-width: 550px; /* Опционально: ограничение ширины */         
+}
+
+/* Стили для поля ввода */
+.Add_form{
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    padding: 8px 10px;
+    border: 1px solid #bbbbbb;
+    border-radius: 2px;
+    font-family: inherit;
+    --mdc-outlined-text-field-input-text-color: #000000;
+}

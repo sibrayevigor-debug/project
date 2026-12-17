@@ -1,6 +1,7 @@
 <!-- Показываем спиннер, если идет загрузка -->
-<ng-container *ngIf="isLoading; else listBlock" class="spinner-container">
-  <div class="spinner"></div>
+ 
+<ng-container class="spinner-container" *ngIf="isLoading; else listBlock" class="spinner-container">
+<app-loading-spinner></app-loading-spinner>
 </ng-container>
 
 <!-- Иначе выводим элемент списка -->
@@ -8,31 +9,37 @@
   <li 
     (click)="Add_selectedItemId(item.id, $event)" 
     [class.selected]="selectedItemI_show">
- 
-    <app-button-component 
-      [title]="Deleted_title"
-      [Some_expnation] ="Deleted_tooltip"
-      (click)="onRemove($event)" 
-      class="button--delete">
-    </app-button-component>
-
+    
+     {{ item.status }}
+     <input type="checkbox" [(ngModel)]="statusItem" (ngModelChange)="onStatus()">
 
      <ng-container *ngIf="Edit_mode; else viewMode">
-     <input [formControl]="editControl" />
+      <input 
+        [formControl]="editControl" 
+        (click)="$event.stopPropagation()"
+        (keyup.enter)="onEdit()" />
+      
       <app-button-component
-      [Disable_active]="editControl.invalid" 
-      [title]="Edit_title" 
-      [Some_expnation] ="Edit_tooltip"
-      (click)="onEdit()"
-      class="button--saw" >  
-    </app-button-component>
+        [Disable_active]="editControl.invalid" 
+        title="Save" 
+        [Some_expnation]="Edit_tooltip"
+        (click)="onEdit()"
+        class="button--saw">
+        Save 
+      </app-button-component>
     </ng-container>
 
 
     <ng-template #viewMode>
       <span (dblclick)="startEdit($event)">
-        {{ item.text }}
+        {{ item.name }}
       </span>
+      <app-button-component 
+      [Some_expnation] ="Deleted_tooltip"
+      (click)="onRemove($event)" 
+      class="button--delete">
+      Delete
+      </app-button-component>
     </ng-template>
 
     <!-- Выводит  description при нажатии на элемент списка-->

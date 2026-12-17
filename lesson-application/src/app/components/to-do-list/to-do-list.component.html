@@ -1,45 +1,26 @@
-
 <body>
 
 <div class="todo-container">
   <h1>Todo List</h1>
+  
+  <select [(ngModel)]="filterStatus">
+    <option [ngValue]="null">All</option>  
+    <option *ngFor="let status of statuses" [ngValue]="status">
+      {{ status }}
+    </option>
+  </select>
 
   <ul>
     <app-to-do-list-item-component 
-      *ngFor="let text of texts"
+      *ngFor="let text of filteredTexts"
       [item]="text"
       (delete)="onDelete($event)"
-      (edit)="onEdit($event)">
+      (edit)="onEdit($event)"
+      (status)="onStatus($event)">
     </app-to-do-list-item-component>
   </ul>
 
-  <form class="vertical-form" [formGroup]="todoForm" (ngSubmit)="onAdd()">
-    <mat-form-field appearance="outline" class="Add_form">
-      <mat-label>Add your new todo</mat-label>
-      <input 
-        matInput 
-        formControlName="task"
-        name="Add_todo">
-    </mat-form-field>
-
-    <mat-form-field appearance="outline" class="Add_form">
-      <mat-label>Description</mat-label>
-      <textarea 
-        matInput 
-        name="Add_description"
-        placeholder="Многострочный текст"
-        rows="3"
-        formControlName="description">
-      </textarea>
-    </mat-form-field>
-
-    <app-button-component 
-      class="button--add"
-      [title]="Add_title" 
-      [Some_expnation]="tooltip"  
-      [Disable_active]="todoForm.invalid">
-    </app-button-component>
-  </form>
+  <app-todo-create-item (ITEM)="onAdd($event)"></app-todo-create-item>
 </div>
 
 </body>

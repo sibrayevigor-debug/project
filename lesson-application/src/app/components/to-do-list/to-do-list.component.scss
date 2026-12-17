@@ -16,6 +16,10 @@ body {
    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
+select{
+   cursor: pointer; 
+}
+
 /* Стили для списка задач */
 ul {
    list-style: none;
@@ -26,7 +30,7 @@ ul {
 }
 /* Стили для формы */
 form {
-   display: flex;
+  display: flex;
   flex-direction: column;
   gap: 8px; 
   max-width: 550px; /* Опционально: ограничение ширины */         

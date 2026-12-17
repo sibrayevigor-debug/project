@@ -7,12 +7,12 @@ button{
   cursor: pointer;  
 }
 
-:host(.button--delete) {
- flex-shrink: 0;
-}
-
 :host(.button--delete) button {
     background-color: #861010;
+}
+
+:host(.button--saw) button{
+   background-color: #00f566;
 }
 
 :host(.button--add) button{ 
@@ -29,7 +29,5 @@ button:disabled {
   cursor: default
 }
 
-:host(.button--saw) button{
-   background-color: #00f566;
-}
+
 

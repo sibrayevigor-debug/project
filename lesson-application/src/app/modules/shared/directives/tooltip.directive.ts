@@ -1,9 +1,8 @@
 import { ApplicationRef, ComponentFactoryResolver, ComponentRef, Directive, ElementRef, EmbeddedViewRef, HostListener, Injector, Input, OnDestroy } from '@angular/core';
-import { TooltipComponent } from '../../../components/tooltip/tooltip.component';
+import { TooltipComponent } from '../components/tooltip/tooltip.component';
 
 @Directive({
   selector: '[tooltip]',
-  standalone: true
 })
 export class TooltipDirective implements OnDestroy {
 
