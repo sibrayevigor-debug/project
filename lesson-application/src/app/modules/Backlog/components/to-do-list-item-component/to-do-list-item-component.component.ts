@@ -1,6 +1,7 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
-import { Text } from '../../services/todo-service/todo-service.service';
+import { Text } from '../../../../services/todo-service/todo-service.service';
+
 
 @Component({
   selector: 'app-to-do-list-item-component',

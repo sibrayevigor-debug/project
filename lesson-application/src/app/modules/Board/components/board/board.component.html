@@ -1,0 +1,12 @@
+
+<body>
+<div class="todo-container">
+    <div class="board-column" *ngFor="let status of statuses">
+    <h3>{{ status }}</h3>
+
+    <app-board-component
+      *ngFor="let task of getTasksByStatus(status)"
+      [item]="task">
+    </app-board-component>
+  </div>
+</div>

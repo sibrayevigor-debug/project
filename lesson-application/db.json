@@ -3,7 +3,7 @@
     {
       "id": "0",
       "name": "Buy a new gaming laptop",
-      "isLoading": true,
+      "isLoading": false,
       "description": "",
       "selectedItemId": null,
       "status": "InProgress"
@@ -11,24 +11,17 @@
     {
       "id": "1",
       "name": "Complete previous task",
-      "isLoading": true,
-      "description": "",
-      "selectedItemId": null,
-      "status": "Completed"
-    },
-    {
-      "id": "2",
-      "name": "Create some Angular app",
-      "isLoading": true,
+      "isLoading": false,
       "description": "",
       "selectedItemId": null,
       "status": "InProgress"
     },
     {
-      "id": "Xoo56HtXNzs",
-      "name": "rrr",
-      "isLoading": true,
-      "description": " tttt",
+      "id": "2",
+      "name": "Create some Angular app",
+      "isLoading": false,
+      "description": "",
+      "selectedItemId": null,
       "status": "InProgress"
     }
   ],

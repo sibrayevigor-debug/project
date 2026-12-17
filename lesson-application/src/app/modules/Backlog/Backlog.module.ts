@@ -1,0 +1,54 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule , ReactiveFormsModule} from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { RouterModule, Routes } from '@angular/router';
+
+import { ToDoListComponent } from './components/to-do-list/to-do-list.component';
+import { ToDoListItemComponent } from './components/to-do-list-item-component/to-do-list-item-component.component';
+import { TodoCreateItemComponent } from './components/todo-create-item/todo-create-item.component';
+import { ToastsComponent } from './components/toasts-component/toasts-component.component';
+import { ToDoItemViewComponent } from './components/to-do-item-view/to-do-item-view.component';
+
+import { SharedModule } from '../shared/shared.module';
+
+const routes: Routes = [
+    {
+    path: '', // Пустая строка, так как префикс 'tasks' задается в AppModule
+    component: ToDoListComponent,
+    children: [
+      { path: ':id', component: ToDoItemViewComponent }
+    ]
+  }
+];
+
+@NgModule({
+  declarations: [    
+    ToDoListComponent,
+    ToDoListItemComponent,
+    TodoCreateItemComponent,
+    ToastsComponent,
+    ToDoItemViewComponent,
+
+
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatInputModule,
+    MatFormFieldModule,
+    ReactiveFormsModule,
+    SharedModule,
+    RouterModule.forChild(routes)
+  ],
+  exports: [
+    ToDoListComponent,
+    ToDoListItemComponent,
+    TodoCreateItemComponent,
+    ToastsComponent,
+    ToDoItemViewComponent,
+    RouterModule
+  ]
+})
+export class BacklogModule { }
