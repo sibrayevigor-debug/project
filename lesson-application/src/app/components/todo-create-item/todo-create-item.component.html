@@ -1,11 +1,4 @@
-<<<<<<< HEAD
-<!-- Форма добавления задачи; ngSubmit вызывает onBroadcast -->
-<form class="vertical-form"  (ngSubmit)="onBroadcast(newName, newDescription)">
-
-     <!-- Поле ввода названия -->
-=======
 <form class="vertical-form" [formGroup]="todoForm" (ngSubmit)="onBroadcast()">
->>>>>>> Работа-с-формами-ДЗ
     <mat-form-field appearance="outline" class="Add_form">
       <mat-label>Add your new todo</mat-label>
       <input 

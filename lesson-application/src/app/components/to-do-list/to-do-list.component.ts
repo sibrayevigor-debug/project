@@ -9,14 +9,9 @@ import { Item } from '../todo-create-item/todo-create-item.component';
   templateUrl: './to-do-list.component.html',
   styleUrls: ['./to-do-list.component.scss']
 })
-<<<<<<< HEAD
 
 export class ToDoListComponent implements OnInit {
-  
-    // Текущий фильтр по статусу (null — показать все задачи)
-=======
-export class ToDoListComponent implements OnInit {
->>>>>>> Работа-с-формами-ДЗ
+
   filterStatus: TaskStatus | null = null;
 
     // Список доступных статусов (берётся из константы сервиса)
@@ -26,7 +21,6 @@ export class ToDoListComponent implements OnInit {
   texts: Text[] = [];
 
   constructor(
-<<<<<<< HEAD
     private toastService: ToastService , 
     private todoService: TodoServiceService,
     private router: Router) {}
@@ -35,11 +29,7 @@ export class ToDoListComponent implements OnInit {
   Add_selectedItemId(id: number): void {
   this.router.navigate(['/tasks', id]);
   }
-=======
-    private toastService: ToastService,
-    private todoService: TodoServiceService
-  ) {}
->>>>>>> Работа-с-формами-ДЗ
+
 
   // Загрузка задач из Fake API (GET)
   loadTodos(): void {
@@ -63,105 +53,54 @@ export class ToDoListComponent implements OnInit {
     });
   }
 
-<<<<<<< HEAD
- // Добавление (POST)
-  onAdd(newItem:Item ): void {
-    // Генерируем новый id как максимум существующих + 1
-    const newId: number = Math.max(0, ...this.texts.map(item => item.id)) + 1;
-    const payload = {
-    id: String(newId), // В json-server v1+ id должен быть строкой
-    name: newItem.name,
-    isLoading: true,
-    description: newItem.description,
-    status: 'InProgress' as TaskStatus
-  };
-
-    this.todoService.addItem(payload).subscribe((createdItem)=>{
-    const addedItem = { ...createdItem};
-    this.texts.push(addedItem);
-    this.toastService.showToast(`Task «${createdItem.name}» add`);
-  });
-  }
-
-  // Редактирование названия (PUT)
-  onEdit(data: { editItem: string; id: string | number}): void {
-     const stringId = String(data.id);
-     const item = this.texts.find(item => String(item.id) === stringId);
-     if (!item) return// не нашли — выходим
-      
-     const editTitle = item.name;// старое имя для сообщения
-     const updatedItem = {
-    ...item,
-    name: data.editItem
-    };
-
-    this.todoService.updateItem(updatedItem).subscribe(()=>{
-      item.name = data.editItem;// обновляем локально
-      this.toastService.showToast(`Task «${editTitle}» change to «${data.editItem}»`);});
-  }
-
- // Изменение статуса задачи (PUT)
-  onStatus(data: {statusItem: boolean; id: string | number}): void {
-    const stringId = String(data.id);
-     const item = this.texts.find(item => String(item.id) === stringId);
-     if (!item) return
-      
-     // true из чекбокса → Completed, иначе InProgress
-     const newStatus: TaskStatus = data.statusItem === true ? 'Completed' : 'InProgress';
-     const updatedItem = {
-    ...item,
-    status: newStatus
-=======
-  // Добавление (POST)
+// Добавление (POST)
   onAdd(newItem: Item): void {
+    // Генерируем новый id как максимум существующих + 1
     const newId: number = Math.max(0, ...this.texts.map(item => Number(item.id))) + 1;
     const payload = {
       id: String(newId), // В json-server v1+ id должен быть строкой
       name: newItem.name,
-      isLoading: false,
+      isLoading: true,
       description: newItem.description,
-      selectedItemId: null,
       status: 'InProgress' as TaskStatus
     };
 
     this.todoService.addItem(payload).subscribe((createdItem) => {
-      const addedItem = { ...createdItem, isLoading: true };
+      const addedItem = { ...createdItem };
       this.texts.push(addedItem);
       this.toastService.showToast(`Task «${createdItem.name}» add`);
     });
   }
 
-  // Редактирование названия (PUT / PATCH)
+  // Редактирование названия (PUT)
   onEdit(data: { editItem: string; id: string | number }): void {
     const stringId = String(data.id);
     const item = this.texts.find(item => String(item.id) === stringId);
-    if (!item) return;
+    if (!item) return; // не нашли — выходим
 
-    const editTitle = item.name;
+    const editTitle = item.name; // старое имя для сообщения
     const updatedItem = {
       ...item,
-      name: data.editItem,
-      isLoading: false, // оставляем поле, чтобы соответствовать типу Text
+      name: data.editItem
     };
 
     this.todoService.updateItem(updatedItem).subscribe(() => {
-      item.name = data.editItem;
+      item.name = data.editItem; // обновляем локально
       this.toastService.showToast(`Task «${editTitle}» change to «${data.editItem}»`);
     });
   }
 
-  // Изменение статуса (PUT / PATCH)
+  // Изменение статуса задачи (PUT)
   onStatus(data: { statusItem: boolean; id: string | number }): void {
     const stringId = String(data.id);
     const item = this.texts.find(item => String(item.id) === stringId);
     if (!item) return;
 
+    // true из чекбокса → Completed, иначе InProgress
     const newStatus: TaskStatus = data.statusItem === true ? 'Completed' : 'InProgress';
     const updatedItem = {
       ...item,
-      status: newStatus,
-      isLoading: false, // оставляем поле, чтобы соответствовать типу Text
->>>>>>> Работа-с-формами-ДЗ
+      status: newStatus
     };
 
     this.todoService.updateItem(updatedItem).subscribe(() => {
@@ -176,28 +115,15 @@ export class ToDoListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-<<<<<<< HEAD
     // Первичная загрузка задач при инициализации компонента
-  this.todoService.getItems().subscribe((items) => {
-    this.texts = items.map((item) => ({
-      ...item
-    }));
-  });
-
-    // Через 500 мс снимаем флаг isLoading у всех задач
-    // (имитация окончания «загрузки» — убирает спиннеры)
-  setInterval(() => {
-    this.texts.forEach((text) => {
-      text.isLoading = false;
-=======
     this.todoService.getItems().subscribe((items) => {
       this.texts = items.map((item) => ({
         ...item,
         isLoading: true,
       }));
->>>>>>> Работа-с-формами-ДЗ
     });
 
+    // Через 500 мс снимаем флаг isLoading у всех задач
     setInterval(() => {
       this.texts.forEach((text) => {
         text.isLoading = false;

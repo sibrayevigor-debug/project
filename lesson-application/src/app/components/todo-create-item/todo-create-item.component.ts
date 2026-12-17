@@ -21,14 +21,6 @@ export class TodoCreateItemComponent {
   newDescription=' ';      // описание задачи
   tooltip ='Add todo';     // текст тултипа на кнопке
 
-<<<<<<< HEAD
-  // Отправляет данные формы родителю
-  onBroadcast(newName: string, newDescription: string): void{
-    const newItem: Item =
-    {
-       name: this.newName,
-       description: this.newDescription 
-=======
   todoForm = new FormGroup({
     newName: new FormControl('', {
       nonNullable: true,
@@ -38,7 +30,6 @@ export class TodoCreateItemComponent {
       nonNullable: true
     })
   });
-
   
   onBroadcast(): void {
     if (this.todoForm.invalid) return;
@@ -50,7 +41,6 @@ export class TodoCreateItemComponent {
     const newItem: Item = {
       name: trimmedName,
       description: newDescription.trim()
->>>>>>> Работа-с-формами-ДЗ
     };
 
     this.ITEM.emit(newItem);
